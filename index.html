@@ -26,20 +26,30 @@
 :root{
   color-scheme: light;
   --cream:#FBF4E6; --cream-2:#F3E6CC; --card:#FFFDF8; --rule:#D6E4EE;
-  --ink:#2B2118; --ink-2:#4A3C2E; --mute:#73624F; --line:rgba(43,33,24,.18);
+  --ink:#2B2118; --ink-2:#4A3C2E; --mute:#6B5B49; --line:rgba(43,33,24,.18);
   --tomato:#C93A23; --tomato-2:#A9301B; --tomato-soft:#F8D9CF;
   --olive:#65732A; --olive-2:#4C5720; --olive-d:#353D16; --olive-soft:#E4E8C6;
   --butter:#F4C95D; --butter-soft:#FBE7AE;
   --f-text:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-hand:"Caveat","Comic Sans MS",cursive;
   --gut:16px; --r:16px;
+  --fs-xs:14px; --fs-sm:15px;
+  --fs-base:clamp(17px, 16px + .25vw, 19px);
+  --fs-lead:clamp(19px, 18px + .3vw, 22px);
+  --fs-h3:clamp(22px, 20px + .55vw, 28px);
+  --fs-h2:clamp(31px, 24px + 1.9vw, 52px);
+  --fs-display:clamp(52px, 36px + 4.4vw, 100px);
 }
 @media (min-width:760px){:root{--gut:32px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font:500 17px/1.6 var(--f-text);-webkit-font-smoothing:antialiased}
+body{background:var(--cream);color:var(--ink);font:400 var(--fs-base)/1.55 var(--f-text);-webkit-font-smoothing:antialiased}
 main{overflow-x:clip;position:relative}
-main,footer{hyphens:auto;-webkit-hyphens:auto}
+main,footer{hyphens:manual;-webkit-hyphens:manual}
+p,li,.notes div{hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+h1,h2,h3,.h,.btn,.tag,.stop,.stop span,.seg button,.meta,.rc-sl li,.rc-zut li,.rc-it button,.chef,.rc-slot,.vo button,.qo button,.rc-sent,.rc-build,.qq,.vs{hyphens:manual;-webkit-hyphens:manual}
+h1,h2,h3{text-wrap:balance}
+.pan p,.notes div,.anat .ru,.rc-v,.vq .vx,.qx span{max-width:68ch}
 [lang="de"]{hyphens:manual;-webkit-hyphens:manual}
 img,video,iframe{max-width:100%;display:block}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -56,35 +66,35 @@ section{position:relative;z-index:1;padding-block:56px;scroll-margin-top:60px}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23C93A23' fill-opacity='.10'%3E%3Ccircle cx='30' cy='40' r='2'/%3E%3Ccircle cx='160' cy='22' r='1.6'/%3E%3Ccircle cx='190' cy='150' r='2.2'/%3E%3C/g%3E%3Cg fill='%2365732A' fill-opacity='.12'%3E%3Cellipse cx='96' cy='120' rx='3.4' ry='1.6' transform='rotate(30 96 120)'/%3E%3Cellipse cx='40' cy='186' rx='3' ry='1.4' transform='rotate(-40 40 186)'/%3E%3C/g%3E%3C/svg%3E")}
 
 /* type */
-.h{font:900 clamp(30px,8.2vw,62px)/1.06 var(--f-text);letter-spacing:-.025em;margin:0;text-transform:none;text-wrap:balance;overflow-wrap:break-word;max-width:20ch}
+.h{font:900 var(--fs-h2)/1.1 var(--f-text);letter-spacing:-.025em;margin:0;text-transform:none;text-wrap:balance;overflow-wrap:break-word;max-width:20ch}
 .h .wd{display:inline-block}
-.h.s{font-size:clamp(26px,6.4vw,44px)}
-.hand{display:inline-block;font:700 1.18em/0.9 var(--f-hand);color:var(--tomato);letter-spacing:0;padding:0 .08em .12em;transform:rotate(-2deg);
+.h.s{}
+.hand{display:inline-block;font:700 1.12em/1 var(--f-hand);color:var(--tomato);letter-spacing:0;padding:0 .08em .12em;transform:rotate(-2deg);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C30 3 62 11 118 5' fill='none' stroke='%2365732A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% .26em no-repeat}
-.lede{font:500 clamp(18px,4.6vw,22px)/1.5 var(--f-text);color:var(--ink-2);max-width:38ch;margin:18px 0 0}
-.de{font-weight:800;color:var(--ink);letter-spacing:-.005em}
+.lede{font:400 var(--fs-lead)/1.4 var(--f-text);color:var(--ink-2);max-width:44rem;margin:18px 0 0}
+.de{font-weight:700;color:var(--ink);letter-spacing:-.005em}
 .joke{color:var(--mute);font-style:italic}
 mark{background:var(--butter-soft);color:inherit;border-radius:4px;padding:0 .15em}
-.note{display:inline-block;font:700 clamp(22px,5.6vw,28px)/1.1 var(--f-hand);color:var(--tomato);transform:rotate(-3deg);margin-top:14px}
-.note .ic{stroke-width:2;font-size:.9em}
+.note{display:block;font:italic 700 var(--fs-base)/1.45 var(--f-text);color:var(--tomato-2);margin-top:18px;max-width:44rem}
+.note .ic{stroke-width:2;font-size:.9em;vertical-align:text-top}
 .kz,.kd,.kc,.kv{font-style:normal}
 .kz{background:var(--olive);color:#fff;border-radius:6px;padding:0 .22em}
 .kd{background:var(--tomato);color:#fff;border-radius:6px;padding:0 .22em}
 .kc{color:var(--tomato-2)}
 .kv{background:var(--butter-soft);border-radius:5px;padding:0 .16em;box-shadow:inset 0 -2px 0 var(--butter)}
-.tag{display:inline-flex;align-items:center;gap:6px;font:800 13px/1.2 var(--f-text);padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font:700 var(--fs-xs)/1.2 var(--f-text);padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--card);white-space:nowrap}
 .tag.ink{background:var(--ink);color:var(--cream)}
 a.tag{transition:background .2s,color .2s,border-color .2s}
 a.tag:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--tomato);color:#fff;font:800 16px/1 var(--f-text);cursor:pointer;transition:translate .15s cubic-bezier(.2,.8,.2,1),scale .09s,box-shadow .15s,background .15s,color .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--tomato);color:#fff;font:700 var(--fs-base)/1 var(--f-text);cursor:pointer;transition:translate .15s cubic-bezier(.2,.8,.2,1),scale .09s,box-shadow .15s,background .15s,color .15s}
 .btn:hover{translate:0 -1px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
 .btn:active{translate:0 1px;scale:.985;transition-duration:90ms}
 .btn.ghost{background:var(--card);color:var(--ink)}
 .btn.ghost:hover{background:var(--olive-soft)}
 .btn.dark{background:var(--ink);color:var(--cream)}
-.btn.big{min-height:58px;font-size:18px;padding:0 30px}
+.btn.big{min-height:58px;font-size:var(--fs-lead);padding:0 30px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
 .say{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);flex:none;vertical-align:middle;transition:scale .15s,background .15s,color .15s}
@@ -100,7 +110,7 @@ a.tag:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
 .brand{display:flex;align-items:center;gap:8px}
 .brand img{width:30px;height:30px}
-.brand b{font:900 20px/1 var(--f-text);letter-spacing:-.03em;transition:color .2s}
+.brand b{font:900 var(--fs-lead)/1 var(--f-text);letter-spacing:-.03em;transition:color .2s}
 .brand:hover b{color:var(--tomato)}
 .prog{position:absolute;left:0;bottom:-2px;height:4px;width:100%;background:var(--tomato);transform-origin:left;transform:scaleX(0)}
 
@@ -109,9 +119,9 @@ a.tag:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .rc-hero{display:grid;gap:26px;position:relative}
 .rc-hcard{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:34px 18px 24px;box-shadow:0 2px 4px rgba(43,33,24,.06), 0 10px 24px -14px rgba(43,33,24,.30)}
 .tape{position:absolute;width:86px;height:24px;background:rgba(244,201,93,.8);top:-12px;left:22px;rotate:-4deg;border-radius:2px}
-.rc-title{margin:0;font:900 clamp(50px,15vw,128px)/.98 var(--f-text);letter-spacing:-.04em;hyphens:none}
-.rc-title .ln{display:block;white-space:nowrap;animation:lnin .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*.08s + .05s)}
-.rc-title .gl{display:inline-block;font:700 clamp(22px,6vw,44px)/1 var(--f-hand);color:var(--tomato);letter-spacing:0;margin-left:.25em;transform:rotate(-6deg) translateY(-.5em);animation:jot .5s ease both;animation-delay:calc(var(--i)*.16s + .6s)}
+.rc-title{margin:0;font:900 var(--fs-display)/1.02 var(--f-text);letter-spacing:-.03em;hyphens:none}
+.rc-title .ln{display:block;width:fit-content;position:relative;white-space:nowrap;animation:lnin .7s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*.08s + .05s)}
+.rc-title .gl{position:absolute;left:100%;top:-.15em;white-space:nowrap;font:700 var(--fs-h3)/1 var(--f-hand);color:var(--tomato);letter-spacing:0;transform:rotate(-6deg);animation:jot .5s ease both;animation-delay:calc(var(--i)*.16s + .6s)}
 @keyframes lnin{from{transform:translateY(.45em);opacity:0}}
 @keyframes upin{from{transform:translateY(12px);opacity:0}}
 @keyframes settle{from{transform:scale(.98);opacity:0}}
@@ -119,20 +129,20 @@ a.tag:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .hero .subt{animation-delay:.35s}.hero .lede{animation-delay:.41s}.hero .meta{animation-delay:.47s}.hero .cta-row{animation-delay:.53s}
 .rc-zut{animation:settle .9s cubic-bezier(.22,1,.36,1) .2s both}
 @keyframes jot{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-.subt{font:700 clamp(17px,4.6vw,23px)/1.4 var(--f-text);margin:18px 0 0;color:var(--ink-2);max-width:30ch}
+.subt{font:700 var(--fs-lead)/1.4 var(--f-text);margin:18px 0 0;color:var(--ink-2);max-width:30ch}
 .rc-zut{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:16px 16px 14px 46px;rotate:-1.5deg;box-shadow:0 2px 4px rgba(43,33,24,.06), 0 10px 24px -14px rgba(43,33,24,.30);max-width:420px;justify-self:end;width:100%;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='34'%3E%3Cpath d='M0 33.5H10' stroke='%23D6E4EE' stroke-width='1.2'/%3E%3C/svg%3E");background-position:0 50px;transition:rotate .3s}
 .rc-zut:hover{rotate:0deg}
 .rc-zut::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:1.5px;background:var(--tomato-soft)}
-.rc-zt{margin:0 0 4px;font:700 30px/1 var(--f-hand);color:var(--ink)}
+.rc-zt{margin:0 0 4px;font:700 var(--fs-h3)/1 var(--f-hand);color:var(--ink)}
 .rc-zut ul{list-style:none;margin:0;padding:0}
-.rc-zut li{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px;font:700 17px/34px var(--f-text)}
+.rc-zut li{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:34px;font:700 var(--fs-base)/34px var(--f-text)}
 .rc-zut li::before{content:"";position:absolute;left:-26px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--olive)}
-.rc-zut li small{font:700 19px/1 var(--f-hand);color:var(--olive-2)}
+.rc-zut li small{font:700 var(--fs-lead)/1 var(--f-hand);color:var(--olive-2)}
 .rc-zut .w{position:relative;display:inline-block}
 .rc-zut .w svg{position:absolute;left:-4px;right:-4px;top:50%;width:calc(100% + 8px);height:14px;translate:0 -50%;overflow:visible}
 .rc-zut .w path{fill:none;stroke:var(--tomato);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.1;animation:draw .5s ease forwards}
-.rc-zut li em{font:700 22px/1 var(--f-hand);color:var(--tomato);font-style:normal;animation:jot .5s ease both}
+.rc-zut li em{font:700 var(--fs-lead)/1 var(--f-hand);color:var(--tomato);font-style:normal;animation:jot .5s ease both}
 .rc-zut .l3 path{animation-delay:1.4s}.rc-zut .l3 em{animation-delay:1.8s}
 .rc-zut .l4 path{animation-delay:2.2s}.rc-zut .l4 em{animation-delay:2.6s}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -144,8 +154,8 @@ a.tag:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
 .meta div{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;transition:translate .2s,box-shadow .2s}
 .meta div:hover{translate:0 -2px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
-.meta small{display:flex;align-items:center;gap:6px;font:700 13px/1.2 var(--f-text);color:var(--mute)}
-.meta b{font:900 18px/1.25 var(--f-text)}
+.meta small{display:flex;align-items:center;gap:6px;font:700 var(--fs-xs)/1.2 var(--f-text);color:var(--mute)}
+.meta b{font:900 var(--fs-lead)/1.25 var(--f-text)}
 @media (min-width:760px){
   .rc-hero{grid-template-columns:1.35fr 1fr;align-items:center}
   .rc-hcard{padding:48px 40px 36px}
@@ -159,9 +169,9 @@ a.tag:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect width='14' height='14' fill='%23FBF4E6'/%3E%3Crect width='7' height='14' fill='%23C93A23' fill-opacity='.5'/%3E%3Crect width='14' height='7' fill='%23C93A23' fill-opacity='.5'/%3E%3C/svg%3E")}
 .track{display:flex;width:max-content;white-space:nowrap;animation:marq 30s linear infinite}
 html.gs .track{animation:none}
-.track span{display:flex;align-items:center;gap:22px;padding:12px 11px;font:800 clamp(16px,4vw,22px)/1 var(--f-text)}
+.track span{display:flex;align-items:center;gap:22px;padding:12px 11px;font:700 var(--fs-lead)/1 var(--f-text)}
 .track .ic{font-size:1.1em}
-.track b{font:700 1.3em/1 var(--f-hand)}
+.track b{font:700 var(--fs-h3)/1 var(--f-hand)}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* STORY */
@@ -169,19 +179,19 @@ html.gs .track{animation:none}
 .rc-sc{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:20px 18px 20px;transition:translate .25s,box-shadow .25s;box-shadow:0 2px 4px rgba(43,33,24,.06), 0 10px 24px -14px rgba(43,33,24,.30)}
 .rc-sc:hover{translate:0 -2px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
 .rc-sc:nth-child(odd){rotate:-.7deg}.rc-sc:nth-child(even){rotate:.6deg}
-.rc-sc .no{display:flex;align-items:center;gap:8px;font:700 24px/1 var(--f-hand);color:var(--tomato);margin-bottom:10px}
+.rc-sc .no{display:flex;align-items:center;gap:8px;font:700 var(--fs-h3)/1 var(--f-hand);color:var(--tomato);margin-bottom:10px}
 .rc-sc .no .ic{font-size:20px;color:var(--olive-2)}
 .rc-sc p{margin:0 0 10px}
 .rc-sc p:last-child{margin-bottom:0}
-.rc-sc .quote{font-weight:800;font-size:16.5px;line-height:1.45;background:var(--olive-soft);border-radius:10px;padding:10px 12px;margin:12px 0}
-.rc-sc .quote small{display:block;font:italic 500 15px/1.4 var(--f-text);color:var(--ink-2);margin-top:4px}
+.rc-sc .quote{font-weight:700;font-size:var(--fs-base);line-height:1.45;background:var(--olive-soft);border-radius:10px;padding:10px 12px;margin:12px 0}
+.rc-sc .quote small{display:block;font:400 var(--fs-sm)/1.45 var(--f-text);color:var(--mute);margin-top:4px}
 .rc-sc.punch{background:var(--olive-d);color:var(--cream);border-color:var(--ink)}
 .rc-sc.punch .no{color:var(--butter)}.rc-sc.punch .no .ic{color:var(--cream)}
 .rc-sc.punch .quote{background:rgba(251,244,230,.1);color:var(--cream)}
 .rc-sc.punch .quote small{color:#E2DCC4}
 .rc-sc.punch .de{color:var(--cream)}
 .rc-sc.punch .kd{background:var(--tomato)}
-.after{margin-top:30px;font:900 clamp(20px,5vw,28px)/1.35 var(--f-text);letter-spacing:-.02em;max-width:32ch}
+.after{margin-top:30px;font:900 var(--fs-h3)/1.3 var(--f-text);letter-spacing:-.02em;max-width:44rem}
 @media (min-width:760px){.rc-story{grid-template-columns:1fr 1fr;gap:28px}}
 
 /* ROUTE (menu) */
@@ -189,9 +199,9 @@ html.gs .track{animation:none}
 .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
 .stop{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--ink);padding:12px;border-radius:12px;transition:translate .2s,box-shadow .2s,background .2s}
 .stop:hover{translate:0 -2px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28);background:var(--olive-soft)}
-.stop b{font:700 22px/1 var(--f-hand);color:var(--tomato);min-width:24px;text-align:center}
+.stop b{font:700 var(--fs-lead)/1 var(--f-hand);color:var(--tomato);min-width:24px;text-align:center}
 .stop .ic{font-size:20px;color:var(--olive-2)}
-.stop span{font:800 14.5px/1.25 var(--f-text);hyphens:manual;-webkit-hyphens:manual}
+.stop span{font:700 var(--fs-sm)/1.25 var(--f-text);hyphens:manual;-webkit-hyphens:manual}
 @media (max-width:479px){.stop{padding:12px 10px;gap:8px}.stop .ic{display:none}}
 @media (min-width:760px){.menu{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1100px){.menu{grid-template-columns:repeat(4,1fr)}}
@@ -199,15 +209,17 @@ html.gs .track{animation:none}
 /* shared panel */
 .pan{margin-top:30px;background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:18px 14px 20px;position:relative}
 @media (min-width:760px){.pan{padding:26px 28px}}
-.pan h3{margin:0 0 14px;font:800 15px/1.25 var(--f-text);display:flex;gap:8px;align-items:center;color:var(--ink-2)}
-.pan h3 .ic{font-size:20px;color:var(--olive-2)}
+.hh{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.hh .ic{font-size:24px;color:var(--olive-2);flex:none}
+.hh h3{margin:0}
+.pan h3{margin:0;font:900 var(--fs-h3)/1.15 var(--f-text);color:var(--ink)}
 .seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
-.seg button{border:0;background:transparent;padding:10px 16px;font:800 14px/1.1 var(--f-text);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,color .2s}
+.seg button{border:0;background:transparent;padding:10px 16px;font:700 var(--fs-sm)/1.1 var(--f-text);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,color .2s}
 .seg button:hover{background:var(--olive-soft)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-.rc-sent{font:800 clamp(19px,5vw,30px)/1.4 var(--f-text);letter-spacing:-.015em;margin:16px 0 0}
-.rc-ru{margin:8px 0 0;color:var(--mute);font-style:italic;font-size:16px}
-.rc-cap{margin:12px 0 0;font-size:16px;min-height:3.2em}
+.rc-sent{font:700 var(--fs-h3)/1.35 var(--f-text);letter-spacing:-.015em;margin:16px 0 0}
+.rc-ru{margin:8px 0 0;color:var(--mute);font-size:var(--fs-sm);line-height:1.45}
+.rc-cap{margin:12px 0 0;font-size:var(--fs-base);min-height:3.2em}
 .rc-cap b{font-weight:900}
 .dots{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
 .dots button{width:30px;height:30px;border:0;background:transparent;padding:0;display:grid;place-items:center}
@@ -219,37 +231,37 @@ html.gs .track{animation:none}
 .rc-stage{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:18px}
 .chef{display:grid;justify-items:center;gap:6px;text-align:center;padding:14px 8px;border:2px solid var(--ink);border-radius:14px;background:var(--cream);transition:background .3s,border-color .3s}
 .chef .av{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--card);border:2px solid var(--ink);font-size:32px;color:var(--olive-2)}
-.chef b{font:900 18px/1 var(--f-text)}
-.chef small{font:700 13.5px/1.25 var(--f-text);color:var(--mute);min-height:2.5em}
+.chef b{font:900 var(--fs-lead)/1 var(--f-text)}
+.chef small{font:700 var(--fs-xs)/1.25 var(--f-text);color:var(--mute);min-height:2.5em}
 .chef.ghost{border-style:dashed;background:transparent}
 .chef.ghost .av{border-style:dashed}
 .chef.two{background:var(--tomato-soft);border-color:var(--tomato-2)}
 .chef.two .av{color:var(--tomato-2);border-color:var(--tomato-2)}
-.rc-plus{font:700 34px/1 var(--f-hand);color:var(--tomato)}
+.rc-plus{font:700 var(--fs-h2)/1 var(--f-hand);color:var(--tomato)}
 .lanes{display:grid;gap:14px;margin-top:22px}
 .lane{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:16px;transition:translate .2s,box-shadow .2s}
 .lane:hover{translate:0 -2px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
-.lane h3{margin:0 0 8px;font:900 17px/1.2 var(--f-text);display:flex;align-items:center;gap:8px}
-.lane h3 .ic{font-size:22px;color:var(--olive-2)}
-.lane .big{font:800 clamp(18px,5vw,26px)/1.35 var(--f-text)}
-.lane p{margin:8px 0 0;color:var(--ink-2);font-size:16px}
+.lane h3{margin:0;font:900 var(--fs-h3)/1.15 var(--f-text)}
+.lane .hh{margin-bottom:8px}
+.lane .big{font:700 var(--fs-lead)/1.4 var(--f-text)}
+.lane p{margin:8px 0 0;color:var(--ink-2);font-size:var(--fs-base)}
 @media (min-width:760px){.lanes{grid-template-columns:1fr 1fr}}
 .memo{margin-top:22px;display:flex;gap:12px;align-items:flex-start;background:var(--butter-soft);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;max-width:62ch;transition:translate .2s,box-shadow .2s;rotate:-.5deg}
 .memo:hover{translate:0 -2px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
 .memo .ic{font-size:24px;color:var(--tomato-2);margin-top:2px}
 .memo p{margin:0}
-.memo b{font:700 1.35em/1 var(--f-hand);color:var(--tomato-2)}
+.memo b{font:700 var(--fs-h3)/1 var(--f-hand);color:var(--tomato-2)}
 
 /* INDEM steps */
-.rc-q{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 16px;font:800 clamp(16px,4.4vw,20px)/1.25 var(--f-text)}
+.rc-q{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 16px;font:700 var(--fs-lead)/1.25 var(--f-text)}
 .rc-q .ic{font-size:1.2em;color:var(--butter)}
 .rc-sl{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rc-sl li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:700 14px/1.25 var(--f-text);color:var(--mute);transition:border-color .3s,background .3s,color .3s}
-.rc-sl li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cream-2);font:900 15px/1 var(--f-text);flex:none;transition:background .3s,color .3s}
+.rc-sl li{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:700 var(--fs-xs)/1.25 var(--f-text);color:var(--mute);transition:border-color .3s,background .3s,color .3s}
+.rc-sl li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cream-2);font:900 var(--fs-sm)/1 var(--f-text);flex:none;transition:background .3s,color .3s}
 .rc-sl li.on{border-color:var(--ink);background:var(--olive-soft);color:var(--ink)}
 .rc-sl li.on b{background:var(--olive);color:#fff}
 @media (min-width:760px){.rc-sl{grid-template-columns:repeat(4,1fr)}}
-.rc-build{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font:800 clamp(19px,5vw,30px)/1.3 var(--f-text);letter-spacing:-.015em}
+.rc-build{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0;font:700 var(--fs-h3)/1.3 var(--f-text);letter-spacing:-.015em}
 .rc-build .ch{display:inline-block;padding:4px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;transition:opacity .3s}
 .rc-build .c1{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .rc-build .c3{background:var(--butter-soft);border-color:var(--ink)}
@@ -259,11 +271,11 @@ html.gs .track{animation:none}
 .card:hover{translate:0 -2px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
 .card .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .card .ci{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--ink);border-radius:50%;background:var(--olive-soft);font-size:21px;flex:none;color:var(--olive-d)}
-.card h3{margin:0;font:900 17px/1.25 var(--f-text)}
-.card p{margin:0 0 10px;font-size:16px}
+.card h3{margin:0;font:900 var(--fs-h3)/1.15 var(--f-text)}
+.card p{margin:0 0 10px;font-size:var(--fs-base)}
 .ex{display:flex;gap:10px;align-items:flex-start;border-top:2px dashed var(--line);padding-top:10px;margin-top:10px}
-.ex .de{display:block;font-size:16px;line-height:1.4}
-.ex span{font-size:15.5px;color:var(--ink-2)}
+.ex .de{display:block;font-size:var(--fs-base);line-height:1.4}
+.ex span{font-size:var(--fs-sm);color:var(--mute)}
 .ex.bad .de{text-decoration:line-through;text-decoration-color:var(--tomato);text-decoration-thickness:2px;color:var(--mute)}
 .ex .mk{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;font-size:17px;color:#fff;background:var(--olive)}
 .ex.bad .mk{background:var(--tomato)}
@@ -284,36 +296,36 @@ html.gs .track{animation:none}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='48'%3E%3Cpath d='M0 47.5H10' stroke='%23D6E4EE' stroke-width='1.2'/%3E%3C/svg%3E")}
 .rc-list::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:1.5px;background:var(--tomato-soft)}
 .rc-it{position:relative}
-.rc-it button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:transparent;padding:0;text-align:left;font:800 18px/1.2 var(--f-text);transition:translate .2s}
+.rc-it button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;border:0;background:transparent;padding:0;text-align:left;font:700 var(--fs-lead)/1.2 var(--f-text);transition:translate .2s}
 .rc-it button:hover{translate:4px 0}
 .rc-it .w{position:relative;display:inline-block}
 .rc-it .w svg{position:absolute;left:-6px;top:50%;width:calc(100% + 12px);height:16px;translate:0 -50%;overflow:visible;pointer-events:none}
 .rc-it .w path{fill:none;stroke:var(--tomato);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.1;transition:stroke-dashoffset .45s ease}
 .rc-it.x .w path{stroke-dashoffset:0}
 .rc-it.x .w{color:var(--mute)}
-.rc-it .k{margin-left:auto;font:700 13px/1 var(--f-text);border-radius:6px;padding:4px 7px;color:#fff;background:var(--olive)}
+.rc-it .k{margin-left:auto;font:700 var(--fs-xs)/1 var(--f-text);border-radius:6px;padding:4px 7px;color:#fff;background:var(--olive)}
 .rc-it .k.d{background:var(--tomato)}
 .rc-it.cur button::after{content:"";position:absolute;left:-30px;top:50%;width:14px;height:14px;translate:0 -50%;border-radius:50%;background:var(--tomato)}
 .rc-out .rc-sent{margin-top:4px}
-.rc-out .verdict{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:700 24px/1.1 var(--f-hand);color:var(--olive-2)}
+.rc-out .verdict{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font:700 var(--fs-base)/1.45 var(--f-text);color:var(--olive-2)}
 .rc-out .verdict.d{color:var(--tomato-2)}
 .pairs{display:grid;gap:14px;margin-top:22px}
 .pair{display:grid;gap:0;background:var(--card);border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;transition:translate .2s,box-shadow .2s}
 .pair:hover{translate:0 -2px;box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
 .pair>div{padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
 .pair>div+div{border-top:2px dashed var(--line);background:var(--tomato-soft)}
-.pair small{display:block;font:700 20px/1 var(--f-hand);color:var(--olive-2);margin-bottom:4px}
+.pair small{display:block;font:700 var(--fs-lead)/1 var(--f-hand);color:var(--olive-2);margin-bottom:4px}
 .pair>div+div small{color:var(--tomato-2)}
-.pair .de{display:block;font-size:16.5px;line-height:1.4}
-.pair span.ru{display:block;font-size:15px;color:var(--ink-2);margin-top:2px}
+.pair .de{display:block;font-size:var(--fs-base);line-height:1.4}
+.pair span.ru{display:block;font-size:var(--fs-sm);color:var(--mute);margin-top:2px}
 @media (min-width:760px){.pair{grid-template-columns:1fr 1fr}.pair>div+div{border-top:0;border-left:2px dashed var(--line)}}
 
 /* ANSTATT swap */
 .rc-swap{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;margin-top:6px}
 .rc-slot{position:relative;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;min-height:72px;background:#fff}
 .rc-slot .ic{font-size:30px;flex:none}
-.rc-slot b{display:block;font:900 clamp(18px,4.8vw,22px)/1.2 var(--f-text)}
-.rc-slot small{display:block;font:700 14px/1.2 var(--f-text);color:var(--mute)}
+.rc-slot b{display:block;font:900 var(--fs-lead)/1.2 var(--f-text)}
+.rc-slot small{display:block;font:700 var(--fs-xs)/1.2 var(--f-text);color:var(--mute)}
 .rc-slot.old{background:var(--cream);border-style:dashed}
 .rc-slot.old .ic{color:var(--mute)}
 .rc-slot.old .tx{position:relative}
@@ -322,40 +334,40 @@ html.gs .track{animation:none}
 .rc-slot.old.re svg.x path{stroke-dashoffset:1.1;transition:none}
 .rc-slot.new{background:var(--olive-soft)}
 .rc-slot.new .ic{color:var(--olive-2)}
-.rc-arr{justify-self:center;display:flex;align-items:center;gap:8px;font:700 28px/1 var(--f-hand);color:var(--tomato)}
+.rc-arr{justify-self:center;display:flex;align-items:center;gap:8px;font:700 var(--fs-h3)/1 var(--f-hand);color:var(--tomato)}
 .rc-arr .ic{font-size:26px;rotate:90deg}
 @media (min-width:760px){.rc-swap{grid-template-columns:1fr auto 1fr}.rc-arr{flex-direction:column}.rc-arr .ic{rotate:0deg}}
 
 /* ORDER: anatomy */
-.anat .sent{display:flex;flex-wrap:wrap;gap:12px 12px;align-items:flex-end;font:800 clamp(18px,4.8vw,26px)/1.2 var(--f-text)}
+.anat .sent{display:flex;flex-wrap:wrap;gap:12px 12px;align-items:flex-end;font:700 var(--fs-lead)/1.2 var(--f-text)}
 .wv{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px}
 .wv span{padding:6px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;transition:translate .2s}
 .wv:hover span{translate:0 -3px}
-.wv em{font:700 17px/1 var(--f-hand);font-style:normal;color:var(--mute)}
+.wv em{font:700 var(--fs-xs)/1.2 var(--f-text);font-style:normal;color:var(--mute)}
 .wv.k span{background:var(--tomato);border-color:var(--tomato);color:#fff}
 .wv.z span{background:var(--olive);border-color:var(--olive);color:#fff}
 .wv.v span{background:var(--butter-soft)}
 .wv.m span{background:var(--cream)}
-.anat .ru{margin:12px 0 0;color:var(--mute);font-style:italic}
+.anat .ru{margin:12px 0 0;color:var(--mute);font-size:var(--fs-sm);line-height:1.45}
 .anat+.anat{margin-top:16px}
 .notes{display:grid;gap:10px;margin-top:22px}
-.notes div{display:flex;gap:10px;align-items:flex-start;font-size:16.5px}
+.notes div{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-base)}
 .notes .ic{color:var(--tomato);font-size:20px;margin-top:3px}
 .rc-zu{display:grid;gap:8px;margin-top:6px}
 .rc-zr{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:8px 10px;border-radius:12px;transition:background .3s}
 .rc-zr:hover,.rc-zr.on{background:var(--olive-soft)}
-.rc-zr .wd2{font:800 clamp(20px,5.4vw,28px)/1.2 var(--f-text);white-space:nowrap}
+.rc-zr .wd2{font:700 var(--fs-h3)/1.2 var(--f-text);white-space:nowrap}
 .rc-zr .wd2 i{display:inline-block;font-style:normal;background:var(--olive);color:#fff;border-radius:6px;padding:0 .14em;margin:0 1px}
-.rc-zr small{font-size:15px;color:var(--mute)}
+.rc-zr small{font-size:var(--fs-sm);color:var(--mute)}
 @media (min-width:760px){.rc-zu{grid-template-columns:1fr 1fr}}
 
 /* LAB */
 .rc-ctl{display:grid;gap:8px;margin-bottom:14px}
-.rc-cl{font:700 22px/1 var(--f-hand);color:var(--olive-2)}
+.rc-cl{font:700 var(--fs-lead)/1 var(--f-hand);color:var(--olive-2)}
 .rc-res{margin-top:10px;background:var(--cream);border:2px dashed var(--ink);border-radius:14px;padding:14px}
 .rc-res .rc-sent{margin-top:0}
 .rc-res .row{display:flex;gap:12px;align-items:flex-start}
-.rc-v{margin:12px 0 0;display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.rc-v{margin:12px 0 0;display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-base)}
 .rc-v .ic{font-size:22px;color:var(--olive-2);margin-top:2px}
 .rc-v.d .ic{color:var(--tomato-2)}
 
@@ -363,32 +375,32 @@ html.gs .track{animation:none}
 .vh{display:grid;gap:14px;margin-top:28px}
 .vq{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:16px;position:relative;transition:box-shadow .2s,translate .2s}
 .vq:hover{box-shadow:0 14px 28px -12px rgba(43,33,24,.28);translate:0 -2px}
-.vq .vn{font:700 22px/1 var(--f-hand);color:var(--tomato)}
-.vq .vs{font:800 clamp(17px,4.6vw,21px)/1.45 var(--f-text);margin:8px 0 12px}
+.vq .vn{font:700 var(--fs-lead)/1 var(--f-hand);color:var(--tomato)}
+.vq .vs{font:700 var(--fs-lead)/1.45 var(--f-text);margin:8px 0 12px}
 .vq .vs u{text-decoration:none;display:inline-block;min-width:4.4em;border-bottom:3px solid var(--ink);text-align:center;color:var(--tomato-2)}
 .vq .vo{display:flex;flex-wrap:wrap;gap:8px}
-.vq .vo button{min-height:46px;padding:0 16px;border:2px solid var(--ink);background:#fff;border-radius:999px;font:800 15px/1 var(--f-text);transition:background .2s,color .2s,translate .2s}
+.vq .vo button{min-height:46px;padding:0 16px;border:2px solid var(--ink);background:#fff;border-radius:999px;font:700 var(--fs-sm)/1 var(--f-text);transition:background .2s,color .2s,translate .2s}
 .vq .vo button:hover:not(:disabled){background:var(--olive-soft);translate:0 -2px}
 .vq .vo button.ok{background:var(--olive);border-color:var(--olive);color:#fff}
 .vq .vo button.bad{background:var(--tomato);border-color:var(--tomato);color:#fff}
-.vq .vx{margin:10px 0 0;font-size:15.5px;color:var(--ink-2);display:none}
+.vq .vx{margin:10px 0 0;font-size:var(--fs-base);color:var(--ink-2);display:none}
 .vq.done .vx,.vq.wrong .vx{display:block}
-.vq .ru{display:block;color:var(--mute);font-style:italic;font-size:15px;margin-top:2px}
-.vq .vstamp{position:absolute;right:12px;top:10px;font:700 22px/1 var(--f-hand);color:var(--olive-2);transform:rotate(-8deg) scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.vq .ru{display:block;color:var(--mute);font-size:var(--fs-sm);margin-top:2px}
+.vq .vstamp{position:absolute;right:12px;top:10px;font:700 var(--fs-lead)/1 var(--f-hand);color:var(--olive-2);transform:rotate(-8deg) scale(0);transition:transform .35s cubic-bezier(.22,1,.36,1)}
 .vq.done .vstamp{transform:rotate(-8deg) scale(1)}
 .vbar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
-.vcount{font:900 20px/1 var(--f-text)}
-.vfinal{font:700 clamp(30px,8vw,48px)/1 var(--f-hand);color:var(--tomato);transform:rotate(-6deg) scale(0);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.vcount{font:900 var(--fs-lead)/1 var(--f-text)}
+.vfinal{font:700 var(--fs-h2)/1 var(--f-hand);color:var(--tomato);transform:rotate(-6deg) scale(0);transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .vfinal.on{transform:rotate(-6deg) scale(1)}
 @media (min-width:900px){.vh{grid-template-columns:1fr 1fr}}
 
 /* VIDEO */
 .vid{margin-top:26px;position:relative;aspect-ratio:16/9;background:var(--olive-d);border:2px solid var(--ink);border-radius:var(--r);box-shadow:0 2px 4px rgba(43,33,24,.06), 0 10px 24px -14px rgba(43,33,24,.30);overflow:hidden}
-.vid button{position:absolute;inset:0;width:100%;border:0;background:transparent;color:var(--cream);display:grid;place-items:center;align-content:center;gap:12px;font:800 16px/1.3 var(--f-text)}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:transparent;color:var(--cream);display:grid;place-items:center;align-content:center;gap:12px;font:700 var(--fs-base)/1.3 var(--f-text)}
 .vid .pb{width:78px;height:78px;border-radius:50%;background:var(--tomato);display:grid;place-items:center;transition:scale .2s}
 .vid button:hover .pb{scale:1.1}
 .vid .pb .ic{font-size:32px;fill:#fff;stroke:#fff;margin-left:4px}
-.vid small{font:700 22px/1.1 var(--f-hand);color:var(--butter)}
+.vid small{font:700 var(--fs-lead)/1.1 var(--f-hand);color:var(--butter)}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* QUIZ */
@@ -397,23 +409,23 @@ html.gs .track{animation:none}
 .qbar{display:flex;gap:6px}
 .qbar i{flex:1;height:7px;border-radius:4px;background:#59622E;transition:background .3s}
 .qbar i.ok{background:var(--butter)}.qbar i.bad{background:var(--tomato)}.qbar i.cur{background:var(--cream)}
-.qn{font:700 22px/1 var(--f-hand);color:var(--butter);margin-top:18px}
-.qq{font:800 clamp(20px,5.4vw,30px)/1.35 var(--f-text);margin:10px 0 18px}
+.qn{font:700 var(--fs-lead)/1 var(--f-hand);color:var(--butter);margin-top:18px}
+.qq{font:700 var(--fs-h3)/1.35 var(--f-text);margin:10px 0 18px}
 .qq u{text-decoration:none;display:inline-block;min-width:3em;border-bottom:3px solid var(--butter);text-align:center;color:var(--butter)}
 .qo{display:grid;gap:8px}
 @media (min-width:600px){.qo{grid-template-columns:repeat(3,1fr)}}
-.qo button{border:2px solid #8A9255;background:transparent;color:var(--cream);min-height:56px;padding:0 16px;border-radius:999px;font:800 18px/1 var(--f-text);transition:translate .2s,background .2s,border-color .2s}
+.qo button{border:2px solid #8A9255;background:transparent;color:var(--cream);min-height:56px;padding:0 16px;border-radius:999px;font:700 var(--fs-base)/1 var(--f-text);transition:translate .2s,background .2s,border-color .2s}
 .qo button:hover:not(:disabled){border-color:var(--cream);translate:0 -2px;background:rgba(251,244,230,.08)}
 .qo button.ok{background:var(--butter);border-color:var(--butter);color:var(--ink)}
 .qo button.bad{background:var(--tomato);border-color:var(--tomato)}
-.qx{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,.18);border:2px dashed #8A9255;border-radius:12px;font-size:16px;min-height:3.2em;display:flex;gap:10px;align-items:flex-start}
+.qx{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,.18);border:2px dashed #8A9255;border-radius:12px;font-size:var(--fs-base);min-height:3.2em;display:flex;gap:10px;align-items:flex-start}
 .qx .ic{font-size:22px;color:var(--butter);margin-top:2px}
 .qx.bad .ic{color:#F49A86}
 .qnext{margin-top:16px}
 .quiz .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .quiz .btn.ghost{background:transparent;color:var(--cream)}
 .quiz .btn:hover{box-shadow:0 14px 28px -12px rgba(43,33,24,.28)}
-.qres .score{font:900 clamp(80px,24vw,150px)/.9 var(--f-text);letter-spacing:-.05em;color:var(--butter);display:flex;align-items:center;gap:14px}
+.qres .score{font:900 var(--fs-display)/1 var(--f-text);letter-spacing:-.03em;color:var(--butter);display:flex;align-items:center;gap:14px}
 .qres .score .ic{font-size:.45em}
 .conf{position:absolute;width:10px;height:14px;left:50%;top:40%;pointer-events:none;border-radius:2px}
 
@@ -424,10 +436,10 @@ html.gs .track{animation:none}
 .cr{display:grid;grid-template-columns:28px 1fr;gap:2px 12px;padding:12px 0;border-bottom:2px dashed var(--rule)}
 .cr:last-child{border-bottom:0}
 .cr .ic{font-size:22px;grid-row:span 2;margin-top:2px;color:var(--olive-2)}
-.cr b{font:900 15px/1.2 var(--f-text)}
-.cr span{font:600 16px/1.45 var(--f-text)}
+.cr b{font:900 var(--fs-base)/1.2 var(--f-text)}
+.cr span{font:400 var(--fs-base)/1.45 var(--f-text)}
 .cr i{font-style:normal;color:var(--tomato-2);font-weight:900}
-.cheat .sig{position:absolute;right:14px;top:-18px;font:700 30px/1 var(--f-hand);color:var(--tomato);background:var(--cream);padding:0 8px;rotate:-5deg}
+.cheat .sig{position:absolute;right:14px;top:-18px;font:700 var(--fs-h3)/1 var(--f-hand);color:var(--tomato);background:var(--cream);padding:0 8px;rotate:-5deg}
 @media (min-width:760px){.cheat .rows{grid-template-columns:1fr 1fr;column-gap:40px}.cheat{padding:30px 32px 30px 58px}.cheat::before{left:40px}}
 
 /* OUTRO */
@@ -436,9 +448,9 @@ html.gs .track{animation:none}
 .outro .lede{color:#E2DCC4}
 .outro .btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
 .outro .btn.ghost:hover{background:var(--cream);color:var(--ink)}
-.aph{margin-top:28px;font:700 clamp(28px,7vw,44px)/1.15 var(--f-hand);max-width:28ch;color:var(--butter)}
+.aph{margin-top:28px;font:italic 700 var(--fs-h3)/1.3 var(--f-text);max-width:44rem;color:var(--butter)}
 
-footer{position:relative;z-index:1;border-top:2px solid var(--ink);padding:22px 0 30px;font:700 13.5px/1.4 var(--f-text);color:var(--mute)}
+footer{position:relative;z-index:1;border-top:2px solid var(--ink);padding:22px 0 30px;font:700 var(--fs-xs)/1.4 var(--f-text);color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 @media (prefers-reduced-motion: reduce){
@@ -540,11 +552,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="rc-hcard">
         <span class="tape" aria-hidden="true"></span>
         <h1 class="rc-title" aria-label="indem, ohne, anstatt">
-          <span class="ln" style="--i:0">indem,<em class="gl" aria-hidden="true">как?</em></span>
-          <span class="ln" style="--i:1">ohne,<em class="gl" aria-hidden="true">без</em></span>
-          <span class="ln" style="--i:2">anstatt<em class="gl" aria-hidden="true">вместо</em></span>
+          <span class="ln" style="--i:0">indem, <em class="gl" aria-hidden="true">как?</em></span>
+          <span class="ln" style="--i:1">ohne, <em class="gl" aria-hidden="true">без</em></span>
+          <span class="ln" style="--i:2">anstatt <em class="gl" aria-hidden="true">вместо</em></span>
         </h1>
-        <p class="subt">Рецепт фразы, где одно действие идёт с другим. Или вместо него. Или вообще без.</p>
+        <p class="subt">Рецепт фразы, где одно действие идёт с другим. Или вместо него. Или вообще без.</p>
       </div>
       <aside class="rc-zut" aria-label="Список ингредиентов">
         <p class="rc-zt" lang="de">Zutaten</p>
@@ -558,7 +570,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <svg class="rc-pot" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32h44v14a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z"/><path d="M4 32h6M54 32h6"/><path d="M18 32a14 14 0 0 1 28 0"/><path class="st" d="M24 18c-2-3 2-5 0-9"/><path class="st st2" d="M32 16c-2-3 2-5 0-9"/><path class="st" d="M40 18c-2-3 2-5 0-9"/></svg>
       </aside>
     </div>
-    <p class="lede">Разбираем как рецепт: что кладём, что выкидываем, что чем заменяем. В конце дегустация. То есть тест.</p>
+    <p class="lede">Разбираем как рецепт: что кладём, что выкидываем, что чем заменяем. В конце дегустация. То есть тест.</p>
     <div class="meta">
       <div><small><svg class="ic"><use href="#i-signal"/></svg>Уровень</small><b>B1</b></div>
       <div><small><svg class="ic"><use href="#i-clock"/></svg>Время</small><b>10 минут</b></div>
@@ -575,33 +587,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- STORY -->
 <section id="story">
   <div class="wrap">
-    <h2 class="h">Как я обидел соседку <span class="hand">одним zu</span></h2>
+    <h2 class="h">Как я обидел соседку <span class="hand">одним zu</span></h2>
     <div class="rc-story">
       <article class="rc-sc">
-        <span class="no"><svg class="ic"><use href="#i-knife"/></svg>Шаг 1 из 4</span>
-        <p>У меня была WG в Граце. В WG была одна кухня на троих. На кухне жила одна сковородка. Сковородку купила Бритта.</p>
-        <p>Бритта попросила у меня рецепт бешбармака. Бешбармак в нашей WG считали магией.</p>
+        <span class="no"><svg class="ic"><use href="#i-knife"/></svg>Шаг 1 из 4</span>
+        <p>У меня была WG в Граце. В WG была одна кухня на троих. На кухне жила одна сковородка. Сковородку купила Бритта.</p>
+        <p>Бритта попросила у меня рецепт бешбармака. Бешбармак в нашей WG считали магией.</p>
       </article>
       <article class="rc-sc">
-        <span class="no"><svg class="ic"><use href="#i-msg"/></svg>Шаг 2 из 4</span>
-        <p>Я в библиотеке. Бритта на кухне. Диктую по телефону. Мука, яйцо, вода, тесто раскатать тонко.</p>
-        <p>Хочу добавить: сделай тесто сама, а то Торбен опять закажет пиццу. Говорю:</p>
-        <div class="quote" lang="de">Mach den Teig selbst, anstatt wieder Pizza zu bestellen.<small lang="ru">Сделай тесто сама, вместо того чтобы опять заказывать пиццу.</small></div>
+        <span class="no"><svg class="ic"><use href="#i-msg"/></svg>Шаг 2 из 4</span>
+        <p>Я в библиотеке. Бритта на кухне. Диктую по телефону. Мука, яйцо, вода, тесто раскатать тонко.</p>
+        <p>Хочу добавить: сделай тесто сама, а то Торбен опять закажет пиццу. Говорю:</p>
+        <div class="quote" lang="de">Mach den Teig selbst, anstatt wieder Pizza zu bestellen.<small lang="ru">Сделай тесто сама, вместо того чтобы опять заказывать пиццу.</small></div>
       </article>
       <article class="rc-sc">
-        <span class="no"><svg class="ic"><use href="#i-pizza"/></svg>Шаг 3 из 4</span>
-        <p>В трубке тишина. Слышно, как остывает сковородка.</p>
-        <p>Говорит, <span class="de" lang="de">ich bestelle nie Pizza</span>. Говорю, не ты, Торбен. Говорит, <span class="de" lang="de">dann sag doch Torben</span>. Говорю, я и сказал. Говорит, нет. Ты сказал zu.</p>
-        <p>Вечером прихожу. Бешбармак есть. Бритта со мной не разговаривает. Торбен ест пиццу.</p>
+        <span class="no"><svg class="ic"><use href="#i-pizza"/></svg>Шаг 3 из 4</span>
+        <p>В трубке тишина. Слышно, как остывает сковородка.</p>
+        <p>Говорит, <span class="de" lang="de">ich bestelle nie Pizza</span>. Говорю, не ты, Торбен. Говорит, <span class="de" lang="de">dann sag doch Torben</span>. Говорю, я и сказал. Говорит, нет. Ты сказал zu.</p>
+        <p>Вечером прихожу. Бешбармак есть. Бритта со мной не разговаривает. Торбен ест пиццу.</p>
       </article>
       <article class="rc-sc punch">
-        <span class="no"><svg class="ic"><use href="#i-bulb"/></svg>Шаг 4 из 4</span>
+        <span class="no"><svg class="ic"><use href="#i-bulb"/></svg>Шаг 4 из 4</span>
         <p>Мне нужно было одно слово. <span class="de">dass</span>.</p>
         <div class="quote" lang="de">Mach den Teig selbst, anstatt <i class="kd">dass</i> Torben wieder Pizza bestellt.<small lang="ru">Сделай тесто сама, вместо того чтобы Торбен опять заказывал пиццу.</small></div>
-        <p>zu вешает второе действие на того же человека. На Бритту. dass приводит на кухню нового. Торбена.</p>
+        <p>zu вешает второе действие на того же человека. На Бритту. dass приводит на кухню нового. Торбена.</p>
       </article>
     </div>
-    <p class="after rv">Неделю мыл чужую сковородку в знак мира. Расскажу, чтобы вы неделю не мыли.</p>
+    <p class="after rv">Неделю мыл чужую сковородку в знак мира. Расскажу, чтобы вы неделю не мыли.</p>
   </div>
 </section>
 
@@ -613,16 +625,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- ROUTE -->
 <section class="route" id="route">
   <div class="wrap">
-    <h2 class="h s">Меню на сегодня: 11 блюд</h2>
+    <h2 class="h s">Меню на сегодня: 11 блюд</h2>
     <nav class="menu" aria-label="Разделы">
-      <a class="stop" href="#core"><b>1</b><svg class="ic"><use href="#i-users"/></svg><span>Один повар или два</span></a>
+      <a class="stop" href="#core"><b>1</b><svg class="ic"><use href="#i-users"/></svg><span>Один повар или два</span></a>
       <a class="stop" href="#indem"><b>2</b><svg class="ic"><use href="#i-whisk"/></svg><span>indem</span></a>
       <a class="stop" href="#ohne"><b>3</b><svg class="ic"><use href="#i-strike"/></svg><span>ohne</span></a>
       <a class="stop" href="#anstatt"><b>4</b><svg class="ic"><use href="#i-swap"/></svg><span>anstatt</span></a>
       <a class="stop" href="#order"><b>5</b><svg class="ic"><use href="#i-comma"/></svg><span>Сборка фразы</span></a>
       <a class="stop" href="#lab"><b>6</b><svg class="ic"><use href="#i-pot"/></svg><span>Конструктор</span></a>
       <a class="stop" href="#traps"><b>7</b><svg class="ic"><use href="#i-alert"/></svg><span>Где подгорает</span></a>
-      <a class="stop" href="#practice"><b>8</b><svg class="ic"><use href="#i-pen"/></svg><span>Заказы с кухни</span></a>
+      <a class="stop" href="#practice"><b>8</b><svg class="ic"><use href="#i-pen"/></svg><span>Заказы с кухни</span></a>
       <a class="stop" href="#video"><b>9</b><svg class="ic"><use href="#i-play"/></svg><span>Видео</span></a>
       <a class="stop" href="#quiz"><b>10</b><svg class="ic"><use href="#i-medal"/></svg><span>Дегустация</span></a>
       <a class="stop" href="#cheat"><b>11</b><svg class="ic"><use href="#i-sheet"/></svg><span>Шпаргалка</span></a>
@@ -633,8 +645,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- CORE -->
 <section id="core">
   <div class="wrap">
-    <h2 class="h">Один повар или два? <span class="hand">Вот и всё правило</span></h2>
-    <p class="lede rv">У ohne и anstatt по две формы. Выбирает один вопрос: второе действие делает тот же человек или кто-то другой?</p>
+    <h2 class="h">Один повар или два? <span class="hand">Вот и всё правило</span></h2>
+    <p class="lede rv">У ohne и anstatt по две формы. Выбирает один вопрос: второе действие делает тот же человек или кто-то другой?</p>
 
     <div class="pan rv" id="cooks">
       <div class="seg" role="group" aria-label="Сколько поваров">
@@ -644,7 +656,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="rc-stage">
         <div class="chef" id="chefA"><span class="av"><svg class="ic"><use href="#i-chef"/></svg></span><b lang="de">ich</b><small>готовлю дома</small></div>
         <span class="rc-plus" aria-hidden="true">+</span>
-        <div class="chef ghost" id="chefB"><span class="av" id="chefBi"><svg class="ic"><use href="#i-chef"/></svg></span><b lang="de" id="chefBn">ich</b><small id="chefBs">пиццу не заказываю</small></div>
+        <div class="chef ghost" id="chefB"><span class="av" id="chefBi"><svg class="ic"><use href="#i-chef"/></svg></span><b lang="de" id="chefBn">ich</b><small id="chefBs">пиццу не заказываю</small></div>
       </div>
       <p class="rc-sent" lang="de" id="cookS"></p>
       <p class="rc-ru" id="cookR"></p>
@@ -652,12 +664,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
 
     <div class="lanes">
-      <div class="lane rv"><h3><svg class="ic"><use href="#i-user"/></svg>Один повар → zu</h3><div class="big" lang="de">ohne / anstatt + … + <i class="kz">zu</i> + <i class="kv">Infinitiv</i></div><p>Своего подлежащего нет. Его берут из главной части. Глагол в начальной форме, стоит последним.</p></div>
-      <div class="lane rv"><h3><svg class="ic"><use href="#i-users"/></svg>Два повара → dass</h3><div class="big" lang="de">ohne <i class="kd">dass</i> / anstatt <i class="kd">dass</i> + кто + … + <i class="kv">глагол</i></div><p>Новый повар приходит со своим подлежащим. Глагол спрягается и уезжает в самый конец.</p></div>
+      <div class="lane rv"><div class="hh"><svg class="ic"><use href="#i-user"/></svg><h3>Один повар → zu</h3></div><div class="big" lang="de">ohne / anstatt + … + <i class="kz">zu</i> + <i class="kv">Infinitiv</i></div><p>Своего подлежащего нет. Его берут из главной части. Глагол в начальной форме, стоит последним.</p></div>
+      <div class="lane rv"><div class="hh"><svg class="ic"><use href="#i-users"/></svg><h3>Два повара → dass</h3></div><div class="big" lang="de">ohne <i class="kd">dass</i> / anstatt <i class="kd">dass</i> + кто + … + <i class="kv">глагол</i></div><p>Новый повар приходит со своим подлежащим. Глагол спрягается и уезжает в самый конец.</p></div>
     </div>
 
-    <div class="memo rv"><svg class="ic"><use href="#i-bulb"/></svg><p><b>Запоминалка.</b> Видишь zu, на кухне один повар. Видишь dass, пришёл второй. Второй повар всегда приносит с собой подлежащее и глагол.</p></div>
-    <p class="note rv"><svg class="ic"><use href="#i-whisk"/></svg> indem в этой игре не участвует: у него одна форма. Сейчас покажу.</p>
+    <div class="memo rv"><svg class="ic"><use href="#i-bulb"/></svg><p><b>Запоминалка.</b> Видишь zu, на кухне один повар. Видишь dass, пришёл второй. Второй повар всегда приносит с собой подлежащее и глагол.</p></div>
+    <p class="note rv"><svg class="ic"><use href="#i-whisk"/></svg> indem в этой игре не участвует: у него одна форма. Сейчас покажу.</p>
   </div>
 </section>
 
@@ -665,27 +677,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="indem">
   <div class="wrap">
     <h2 class="h"><span lang="de">indem</span>: <span class="hand">как?</span> Каким способом?</h2>
-    <p class="lede rv">indem отвечает на вопрос wie. Не зачем и не вместо чего. Как именно ты этого добился. По-русски чаще всего деепричастие: готовя, повторяя, экономя. Или “тем, что”.</p>
+    <p class="lede rv">indem отвечает на вопрос wie. Не зачем и не вместо чего. Как именно ты этого добился. По-русски чаще всего деепричастие: готовя, повторяя, экономя. Или “тем, что”.</p>
 
     <div class="pan rv" id="steps">
-      <h3><svg class="ic"><use href="#i-whisk"/></svg>Рецепт фразы с indem в четыре шага</h3>
+      <div class="hh"><svg class="ic"><use href="#i-whisk"/></svg><h3>Рецепт фразы с indem в четыре шага</h3></div>
       <div class="rc-q"><svg class="ic"><use href="#i-question"/></svg><span id="stQ" lang="de">Wie spare ich Geld?</span></div>
       <ol class="rc-sl" id="stL">
         <li><b>1</b><span>Результат</span></li>
         <li><b>2</b><span>indem</span></li>
-        <li><b>3</b><span>Кто и что</span></li>
-        <li><b>4</b><span>Глагол в самый конец</span></li>
+        <li><b>3</b><span>Кто и что</span></li>
+        <li><b>4</b><span>Глагол в самый конец</span></li>
       </ol>
-      <p class="rc-build" lang="de" id="stB"><span class="ch c0">Ich spare Geld,</span><span class="ch c1">indem</span><span class="ch c2">ich zu Hause</span><span class="ch c3">koche.</span><button class="say" id="stSay" data-say="Ich spare Geld, indem ich zu Hause koche." aria-label="Послушать"><svg><use href="#spk"/></svg></button></p>
-      <p class="rc-ru" id="stR">Я экономлю деньги тем, что готовлю дома.</p>
+      <p class="rc-build" lang="de" id="stB"><span class="ch c0">Ich spare Geld,</span><span class="ch c1">indem</span><span class="ch c2">ich zu Hause</span><span class="ch c3">koche.</span><button class="say" id="stSay" data-say="Ich spare Geld, indem ich zu Hause koche." aria-label="Послушать"><svg><use href="#spk"/></svg></button></p>
+      <p class="rc-ru" id="stR">Я экономлю деньги тем, что готовлю дома.</p>
       <div class="dots" id="stD"></div>
     </div>
 
     <div class="evid">
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-key"/></svg></span><h3>Классика</h3></div><p>Главная часть говорит результат. Часть с indem говорит способ.</p><div class="ex"><button class="say" data-say="Man lernt eine Sprache, indem man viel spricht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Man lernt eine Sprache, indem man viel <i class="kv">spricht</i>.</b><span>Язык учат тем, что много говорят. <span class="joke">(Молча не выучишь. Проверено.)</span></span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-question"/></svg></span><h3>Ответ на wie</h3></div><p>В разговоре часть с indem можно сказать отдельно, как ответ.</p><div class="ex"><button class="say" data-say="Wie hast du so gut Deutsch gelernt? Indem ich jeden Tag deutsche Serien geschaut habe." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wie hast du so gut Deutsch gelernt? Indem ich jeden Tag deutsche Serien <i class="kv">geschaut habe</i>.</b><span>Как ты так хорошо выучил немецкий? Смотрел каждый день немецкие сериалы.</span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-change"/></svg></span><h3>indem первым</h3></div><p>Если часть с indem стоит впереди, главная начинается с глагола.</p><div class="ex"><button class="say" data-say="Indem du die Zwiebeln langsam brätst, werden sie süß." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Indem du die Zwiebeln langsam <i class="kv">brätst</i>, werden sie süß.</b><span>Если жарить лук медленно, он становится сладким. <span class="joke">(Бабушкин секрет, теперь и ваш.)</span></span></div></div></article>
-      <article class="card catch rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-no"/></svg></span><h3>indem zu не бывает</h3></div><p>У indem нет версии с zu. Только полное предложение с подлежащим.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich spare Geld, indem zu kochen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich spare Geld, indem ich koche.</b><span>То же самое другими словами: <span lang="de">dadurch, dass ich koche</span>.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-key"/></svg></span><h3>Классика</h3></div><p>Главная часть говорит результат. Часть с indem говорит способ.</p><div class="ex"><button class="say" data-say="Man lernt eine Sprache, indem man viel spricht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Man lernt eine Sprache, indem man viel <i class="kv">spricht</i>.</b><span>Язык учат тем, что много говорят. <span class="joke">(Молча не выучишь. Проверено.)</span></span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-question"/></svg></span><h3>Ответ на wie</h3></div><p>В разговоре часть с indem можно сказать отдельно, как ответ.</p><div class="ex"><button class="say" data-say="Wie hast du so gut Deutsch gelernt? Indem ich jeden Tag deutsche Serien geschaut habe." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Wie hast du so gut Deutsch gelernt? Indem ich jeden Tag deutsche Serien <i class="kv">geschaut habe</i>.</b><span>Как ты так хорошо выучил немецкий? Смотрел каждый день немецкие сериалы.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-change"/></svg></span><h3>indem первым</h3></div><p>Если часть с indem стоит впереди, главная начинается с глагола.</p><div class="ex"><button class="say" data-say="Indem du die Zwiebeln langsam brätst, werden sie süß." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Indem du die Zwiebeln langsam <i class="kv">brätst</i>, werden sie süß.</b><span>Если жарить лук медленно, он становится сладким. <span class="joke">(Бабушкин секрет, теперь и ваш.)</span></span></div></div></article>
+      <article class="card catch rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-no"/></svg></span><h3>indem zu не бывает</h3></div><p>У indem нет версии с zu. Только полное предложение с подлежащим.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich spare Geld, indem zu kochen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich spare Geld, indem ich koche.</b><span>То же самое другими словами: <span lang="de">dadurch, dass ich koche</span>.</span></div></div></article>
     </div>
   </div>
 </section>
@@ -693,11 +705,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- OHNE -->
 <section id="ohne">
   <div class="wrap">
-    <h2 class="h"><span lang="de">ohne</span>: ингредиент, которого <span class="hand">не было</span></h2>
-    <p class="lede rv">Действие случилось, а другого не было. По-русски: не сделав, не говоря. Или “а никто и не заметил”.</p>
+    <h2 class="h"><span lang="de">ohne</span>: ингредиент, которого <span class="hand">не было</span></h2>
+    <p class="lede rv">Действие случилось, а другого не было. По-русски: не сделав, не говоря. Или “а никто и не заметил”.</p>
 
     <div class="pan rv" id="strike">
-      <h3><svg class="ic"><use href="#i-strike"/></svg>Чек-лист повара. Вычёркиваем по одному</h3>
+      <div class="hh"><svg class="ic"><use href="#i-strike"/></svg><h3>Чек-лист повара. Вычёркиваем по одному</h3></div>
       <div class="rc-strike">
         <ul class="rc-list" id="stkL" lang="de">
           <li class="rc-it"><button type="button"><span class="w">Salz<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 10C30 4 66 13 98 6"/></svg></span><span class="k">zu</span></button></li>
@@ -716,18 +728,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
     <div class="pairs">
       <div class="pair rv">
-        <div><button class="say" data-say="Er geht, ohne Tschüss zu sagen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Er geht, ohne Tschüss <i class="kz">zu</i> sagen.</b><span class="ru">Он уходит, не сказав “пока”.</span></div></div>
-        <div><button class="say" data-say="Er geht, ohne dass wir es merken." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Er geht, ohne <i class="kd">dass</i> wir es <i class="kv">merken</i>.</b><span class="ru">Он уходит, а мы и не замечаем.</span></div></div>
+        <div><button class="say" data-say="Er geht, ohne Tschüss zu sagen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Er geht, ohne Tschüss <i class="kz">zu</i> sagen.</b><span class="ru">Он уходит, не сказав “пока”.</span></div></div>
+        <div><button class="say" data-say="Er geht, ohne dass wir es merken." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Er geht, ohne <i class="kd">dass</i> wir es <i class="kv">merken</i>.</b><span class="ru">Он уходит, а мы и не замечаем.</span></div></div>
       </div>
       <div class="pair rv">
-        <div><button class="say" data-say="Sie kocht, ohne ein Rezept zu benutzen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Sie kocht, ohne ein Rezept <i class="kz">zu</i> benutzen.</b><span class="ru">Она готовит без всякого рецепта.</span></div></div>
-        <div><button class="say" data-say="Sie kocht, ohne dass ihr jemand hilft." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Sie kocht, ohne <i class="kd">dass</i> ihr jemand <i class="kv">hilft</i>.</b><span class="ru">Она готовит, и никто ей не помогает.</span></div></div>
+        <div><button class="say" data-say="Sie kocht, ohne ein Rezept zu benutzen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Sie kocht, ohne ein Rezept <i class="kz">zu</i> benutzen.</b><span class="ru">Она готовит без всякого рецепта.</span></div></div>
+        <div><button class="say" data-say="Sie kocht, ohne dass ihr jemand hilft." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Sie kocht, ohne <i class="kd">dass</i> ihr jemand <i class="kv">hilft</i>.</b><span class="ru">Она готовит, и никто ей не помогает.</span></div></div>
       </div>
     </div>
 
     <div class="evid">
-      <article class="card catch rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-ban"/></svg></span><h3>nicht тут нахрен не нужен</h3></div><p>ohne уже значит “не”. В русском “никто ничего не сказал” норм. В немецком двойное “не” режет слух.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Torben nimmt meinen Joghurt, ohne dass ich es nicht erlaube.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Torben nimmt meinen Joghurt, ohne dass ich es erlaube.</b><span>Торбен берёт мой йогурт без моего разрешения. <span class="joke">(Классика WG.)</span></span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-steps"/></svg></span><h3>Отделяемый глагол</h3></div><p>zu влезает между приставкой и корнем. Пишется слитно.</p><div class="ex"><button class="say" data-say="Torben kommt in die Küche, ohne vorher anzurufen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Torben kommt in die Küche, ohne vorher an<i class="kz">zu</i>rufen.</b><span>Торбен приходит на кухню, не позвонив заранее. <span class="joke">(Он вообще никогда не звонит.)</span></span></div></div></article>
+      <article class="card catch rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-ban"/></svg></span><h3>nicht тут нахрен не нужен</h3></div><p>ohne уже значит “не”. В русском “никто ничего не сказал” норм. В немецком двойное “не” режет слух.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Torben nimmt meinen Joghurt, ohne dass ich es nicht erlaube.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Torben nimmt meinen Joghurt, ohne dass ich es erlaube.</b><span>Торбен берёт мой йогурт без моего разрешения. <span class="joke">(Классика WG.)</span></span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-steps"/></svg></span><h3>Отделяемый глагол</h3></div><p>zu влезает между приставкой и корнем. Пишется слитно.</p><div class="ex"><button class="say" data-say="Torben kommt in die Küche, ohne vorher anzurufen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><b class="de" lang="de">Torben kommt in die Küche, ohne vorher an<i class="kz">zu</i>rufen.</b><span>Торбен приходит на кухню, не позвонив заранее. <span class="joke">(Он вообще никогда не звонит.)</span></span></div></div></article>
     </div>
   </div>
 </section>
@@ -736,14 +748,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="anstatt">
   <div class="wrap">
     <h2 class="h"><span lang="de">anstatt</span>: один ингредиент <span class="hand">вместо другого</span></h2>
-    <p class="lede rv">Ждали одно, сделал другое. anstatt значит “вместо того чтобы”. statt то же самое, только на три буквы короче. Легальный чит.</p>
+    <p class="lede rv">Ждали одно, сделал другое. anstatt значит “вместо того чтобы”. statt то же самое, только на три буквы короче. Легальный чит.</p>
 
     <div class="pan rv" id="swap">
-      <h3><svg class="ic"><use href="#i-swap"/></svg>Замена в рецепте</h3>
+      <div class="hh"><svg class="ic"><use href="#i-swap"/></svg><h3>Замена в рецепте</h3></div>
       <div class="rc-swap">
-        <div class="rc-slot old" id="swO"><svg class="ic" id="swOi"><use href="#i-pizza"/></svg><div class="tx"><small>было в плане</small><b lang="de" id="swOt">Pizza bestellen</b><svg class="x" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9C30 4 64 12 98 6"/></svg></div></div>
+        <div class="rc-slot old" id="swO"><svg class="ic" id="swOi"><use href="#i-pizza"/></svg><div class="tx"><small>было в плане</small><b lang="de" id="swOt">Pizza bestellen</b><svg class="x" viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 9C30 4 64 12 98 6"/></svg></div></div>
         <div class="rc-arr" aria-hidden="true"><svg class="ic"><use href="#i-right"/></svg><span id="swA">anstatt</span></div>
-        <div class="rc-slot new" id="swN"><svg class="ic" id="swNi"><use href="#i-pot"/></svg><div><small>что сделал</small><b lang="de" id="swNt">zu Hause kochen</b></div></div>
+        <div class="rc-slot new" id="swN"><svg class="ic" id="swNi"><use href="#i-pot"/></svg><div><small>что сделал</small><b lang="de" id="swNt">zu Hause kochen</b></div></div>
       </div>
       <div style="display:flex;gap:12px;align-items:flex-start"><p class="rc-sent" lang="de" id="swS"></p><button class="say" id="swSay" data-say="" aria-label="Послушать" style="margin-top:20px"><svg><use href="#spk"/></svg></button></div>
       <p class="rc-ru" id="swR"></p>
@@ -752,12 +764,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
     <div class="pairs">
       <div class="pair rv">
-        <div><button class="say" data-say="Ich räume die Küche auf, anstatt fernzusehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Ich räume die Küche auf, anstatt fern<i class="kz">zu</i>sehen.</b><span class="ru">Я убираю кухню, вместо того чтобы смотреть телевизор.</span></div></div>
-        <div><button class="say" data-say="Ich räume die Küche auf, anstatt dass Britta es wieder allein macht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Ich räume die Küche auf, anstatt <i class="kd">dass</i> Britta es wieder allein <i class="kv">macht</i>.</b><span class="ru">Я убираю кухню, вместо того чтобы Бритта опять делала это одна.</span></div></div>
+        <div><button class="say" data-say="Ich räume die Küche auf, anstatt fernzusehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Ich räume die Küche auf, anstatt fern<i class="kz">zu</i>sehen.</b><span class="ru">Я убираю кухню, вместо того чтобы смотреть телевизор.</span></div></div>
+        <div><button class="say" data-say="Ich räume die Küche auf, anstatt dass Britta es wieder allein macht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Ich räume die Küche auf, anstatt <i class="kd">dass</i> Britta es wieder allein <i class="kv">macht</i>.</b><span class="ru">Я убираю кухню, вместо того чтобы Бритта опять делала это одна.</span></div></div>
       </div>
       <div class="pair rv">
-        <div><button class="say" data-say="Er arbeitet zu Hause, anstatt ins Büro zu gehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Er arbeitet zu Hause, anstatt ins Büro <i class="kz">zu</i> gehen.</b><span class="ru">Он работает дома, вместо того чтобы ходить в офис.</span></div></div>
-        <div><button class="say" data-say="Ich helfe meinem Freund, anstatt dass er alles selbst macht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Ich helfe meinem Freund, anstatt <i class="kd">dass</i> er alles selbst <i class="kv">macht</i>.</b><span class="ru">Я помогаю другу, вместо того чтобы он всё делал сам.</span></div></div>
+        <div><button class="say" data-say="Er arbeitet zu Hause, anstatt ins Büro zu gehen." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>один повар</small><b class="de" lang="de">Er arbeitet zu Hause, anstatt ins Büro <i class="kz">zu</i> gehen.</b><span class="ru">Он работает дома, вместо того чтобы ходить в офис.</span></div></div>
+        <div><button class="say" data-say="Ich helfe meinem Freund, anstatt dass er alles selbst macht." aria-label="Послушать"><svg><use href="#spk"/></svg></button><div><small>два повара</small><b class="de" lang="de">Ich helfe meinem Freund, anstatt <i class="kd">dass</i> er alles selbst <i class="kv">macht</i>.</b><span class="ru">Я помогаю другу, вместо того чтобы он всё делал сам.</span></div></div>
       </div>
     </div>
     <p class="note rv"><svg class="ic"><use href="#i-bolt"/></svg> statt = anstatt. Грамматика та же: statt … zu, statt dass.</p>
@@ -767,59 +779,59 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- ORDER -->
 <section id="order">
   <div class="wrap">
-    <h2 class="h">Сборка фразы: <span class="hand">запятая, zu и глагол</span></h2>
-    <p class="lede rv">Три детали держат всю конструкцию. Потеряешь одну, фраза разваливается как тесто без яйца.</p>
+    <h2 class="h">Сборка фразы: <span class="hand">запятая, zu и глагол</span></h2>
+    <p class="lede rv">Три детали держат всю конструкцию. Потеряешь одну, фраза разваливается как тесто без яйца.</p>
 
     <div class="pan anat rv" id="anat1">
-      <h3><svg class="ic"><use href="#i-user"/></svg>Один повар</h3>
+      <div class="hh"><svg class="ic"><use href="#i-user"/></svg><h3>Один повар</h3></div>
       <div class="sent" lang="de">
         <span class="wv m"><span>Ich koche,</span><em>главная часть + запятая</em></span>
         <span class="wv k"><span>ohne</span><em>союз</em></span>
         <span class="wv m"><span>vorher</span><em>детали</em></span>
-        <span class="wv z"><span>einzukaufen.</span><em>zu + инфинитив в конце</em></span>
+        <span class="wv z"><span>einzukaufen.</span><em>zu + инфинитив в конце</em></span>
         <button class="say" data-say="Ich koche, ohne vorher einzukaufen." aria-label="Послушать"><svg><use href="#spk"/></svg></button>
       </div>
-      <p class="ru">Я готовлю, не сходив заранее в магазин. <span class="joke">(Что есть в холодильнике, то и бешбармак.)</span></p>
+      <p class="ru">Я готовлю, не сходив заранее в магазин. <span class="joke">(Что есть в холодильнике, то и бешбармак.)</span></p>
     </div>
     <div class="pan anat rv" id="anat2">
-      <h3><svg class="ic"><use href="#i-users"/></svg>Два повара</h3>
+      <div class="hh"><svg class="ic"><use href="#i-users"/></svg><h3>Два повара</h3></div>
       <div class="sent" lang="de">
         <span class="wv m"><span>Ich koche,</span><em>главная часть + запятая</em></span>
-        <span class="wv k"><span>ohne dass</span><em>союз</em></span>
+        <span class="wv k"><span>ohne dass</span><em>союз</em></span>
         <span class="wv m"><span>Torben</span><em>новый повар</em></span>
         <span class="wv m"><span>mir</span><em>детали</em></span>
-        <span class="wv v"><span>hilft.</span><em>глагол в самый конец</em></span>
+        <span class="wv v"><span>hilft.</span><em>глагол в самый конец</em></span>
         <button class="say" data-say="Ich koche, ohne dass Torben mir hilft." aria-label="Послушать"><svg><use href="#spk"/></svg></button>
       </div>
-      <p class="ru">Я готовлю, а Торбен мне не помогает.</p>
+      <p class="ru">Я готовлю, а Торбен мне не помогает.</p>
     </div>
 
     <div class="notes">
-      <div><svg class="ic"><use href="#i-comma"/></svg><span><b>Запятая обязательна.</b> Перед ohne, anstatt, statt, um с zu её не выбрасывают. Перед indem и dass тоже, это придаточное.</span></div>
-      <div><svg class="ic"><use href="#i-right"/></svg><span><b>zu стоит прямо перед инфинитивом.</b> Отделяемая приставка? zu влезает внутрь, одним словом.</span></div>
-      <div><svg class="ic"><use href="#i-down"/></svg><span><b>После dass и indem</b> спрягаемый глагол уходит в самый конец. Финальная форма фразы.</span></div>
+      <div><svg class="ic"><use href="#i-comma"/></svg><span><b>Запятая обязательна.</b> Перед ohne, anstatt, statt, um с zu её не выбрасывают. Перед indem и dass тоже, это придаточное.</span></div>
+      <div><svg class="ic"><use href="#i-right"/></svg><span><b>zu стоит прямо перед инфинитивом.</b> Отделяемая приставка? zu влезает внутрь, одним словом.</span></div>
+      <div><svg class="ic"><use href="#i-down"/></svg><span><b>После dass и indem</b> спрягаемый глагол уходит в самый конец. Финальная форма фразы.</span></div>
     </div>
 
     <div class="pan rv" id="zuBox">
-      <h3><svg class="ic"><use href="#i-steps"/></svg>zu лезет внутрь отделяемых глаголов</h3>
+      <div class="hh"><svg class="ic"><use href="#i-steps"/></svg><h3>zu лезет внутрь отделяемых глаголов</h3></div>
       <div class="rc-zu" id="zuRows" lang="de">
-        <div class="rc-zr"><span class="wd2">ein<i>zu</i>kaufen</span><small lang="ru">einkaufen, сходить за покупками</small></div>
+        <div class="rc-zr"><span class="wd2">ein<i>zu</i>kaufen</span><small lang="ru">einkaufen, сходить за покупками</small></div>
         <div class="rc-zr"><span class="wd2">an<i>zu</i>rufen</span><small lang="ru">anrufen, позвонить</small></div>
         <div class="rc-zr"><span class="wd2">auf<i>zu</i>räumen</span><small lang="ru">aufräumen, убраться</small></div>
         <div class="rc-zr"><span class="wd2">ab<i>zu</i>waschen</span><small lang="ru">abwaschen, помыть посуду</small></div>
         <div class="rc-zr"><span class="wd2">fern<i>zu</i>sehen</span><small lang="ru">fernsehen, смотреть телевизор</small></div>
-        <div class="rc-zr"><span class="wd2">mit<i>zu</i>bringen</span><small lang="ru">mitbringen, принести с собой</small></div>
+        <div class="rc-zr"><span class="wd2">mit<i>zu</i>bringen</span><small lang="ru">mitbringen, принести с собой</small></div>
       </div>
     </div>
 
     <div class="pan rv" id="ord">
-      <h3><svg class="ic"><use href="#i-change"/></svg>Можно начать и с ohne</h3>
+      <div class="hh"><svg class="ic"><use href="#i-change"/></svg><h3>Можно начать и с ohne</h3></div>
       <div class="seg" role="group" aria-label="Порядок частей">
         <button type="button" data-o="a" aria-pressed="true">Главная первой</button>
-        <button type="button" data-o="b" aria-pressed="false">ohne первым</button>
+        <button type="button" data-o="b" aria-pressed="false">ohne первым</button>
       </div>
       <div style="display:flex;gap:12px;align-items:flex-start"><p class="rc-sent" lang="de" id="ordS"></p><button class="say" id="ordSay" data-say="" aria-label="Послушать" style="margin-top:20px"><svg><use href="#spk"/></svg></button></div>
-      <p class="rc-ru">Бритта ушла к себе в комнату, не сказав ни слова.</p>
+      <p class="rc-ru">Бритта ушла к себе в комнату, не сказав ни слова.</p>
       <p class="rc-cap" id="ordC"></p>
     </div>
   </div>
@@ -829,13 +841,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="lab">
   <div class="wrap">
     <h2 class="h">Кухня-конструктор: <span class="hand">собери сам</span></h2>
-    <p class="lede rv">Выбери союз и кто делает второе действие. Фраза соберётся сама. Следи, где появляется zu, а где dass.</p>
+    <p class="lede rv">Выбери союз и кто делает второе действие. Фраза соберётся сама. Следи, где появляется zu, а где dass.</p>
     <div class="pan rv" id="labBox">
       <div class="rc-ctl"><span class="rc-cl">Союз</span>
         <div class="seg" role="group" aria-label="Союз" data-g="k">
           <button type="button" data-v="ohne" aria-pressed="true">ohne</button>
           <button type="button" data-v="anstatt" aria-pressed="false">anstatt</button>
-          <button type="button" data-v="um" aria-pressed="false">um (бонус)</button>
+          <button type="button" data-v="um" aria-pressed="false">um (бонус)</button>
         </div>
       </div>
       <div class="rc-ctl"><span class="rc-cl">Кто делает второе действие</span>
@@ -857,14 +869,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="traps">
   <div class="wrap">
     <h2 class="h">Где все <span class="hand">подгорают</span></h2>
-    <p class="lede rv">Шесть ошибок, на которых сыплются на B1. Я подгорал на каждой. Вы нет.</p>
+    <p class="lede rv">Шесть ошибок, на которых сыплются на B1. Я подгорал на каждой. Вы нет.</p>
     <div class="evid three">
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-whisk"/></svg></span><h3>1. indem с zu</h3></div><p>У indem одна форма. Полное предложение.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich lerne, indem zu lesen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich lerne, indem ich lese.</b><span>Я учусь, читая.</span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-user"/></svg></span><h3>2. Торбен внутри zu</h3></div><p>В части с zu нет своего подлежащего. Поставишь туда Торбена, он станет тем, кому заказывают.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich koche, anstatt Torben Pizza zu bestellen.</b><span>Это значит: вместо того чтобы заказать Торбену пиццу.</span></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich koche, anstatt dass Torben Pizza bestellt.</b></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-ban"/></svg></span><h3>3. Двойное “не”</h3></div><p>ohne dass уже отрицает. nicht лишний.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Er ging, ohne dass ihn niemand sah.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Er ging, ohne dass ihn jemand sah.</b><span>Он ушёл, и никто его не видел.</span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-comma"/></svg></span><h3>4. Без запятой</h3></div><p>Перед ohne, anstatt, um с zu запятая обязательна.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Er ging ohne Tschüss zu sagen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Er ging, ohne Tschüss zu sagen.</b><span>Он ушёл, не попрощавшись.</span></div></div></article>
-      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-steps"/></svg></span><h3>5. zu не на месте</h3></div><p>Приставка спереди, zu посередине, всё одним словом.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">…, ohne vorher zu anrufen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">…, ohne vorher anzurufen.</b><span>…не позвонив заранее.</span></div></div></article>
-      <article class="card catch rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-flag"/></svg></span><h3>6. Бонус: um dass</h3></div><p>Тот же тест на поваров работает для “чтобы”. Только второй повар у um приходит не с dass, а с damit.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich koche, um dass Torben isst.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich koche, damit Torben isst.</b><span>Я готовлю, чтобы Торбен поел. А сам: <span lang="de">um selbst zu essen</span>.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-whisk"/></svg></span><h3>1. indem с zu</h3></div><p>У indem одна форма. Полное предложение.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich lerne, indem zu lesen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich lerne, indem ich lese.</b><span>Я учусь, читая.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-user"/></svg></span><h3>2. Торбен внутри zu</h3></div><p>В части с zu нет своего подлежащего. Поставишь туда Торбена, он станет тем, кому заказывают.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich koche, anstatt Torben Pizza zu bestellen.</b><span>Это значит: вместо того чтобы заказать Торбену пиццу.</span></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich koche, anstatt dass Torben Pizza bestellt.</b></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-ban"/></svg></span><h3>3. Двойное “не”</h3></div><p>ohne dass уже отрицает. nicht лишний.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Er ging, ohne dass ihn niemand sah.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Er ging, ohne dass ihn jemand sah.</b><span>Он ушёл, и никто его не видел.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-comma"/></svg></span><h3>4. Без запятой</h3></div><p>Перед ohne, anstatt, um с zu запятая обязательна.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Er ging ohne Tschüss zu sagen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Er ging, ohne Tschüss zu sagen.</b><span>Он ушёл, не попрощавшись.</span></div></div></article>
+      <article class="card rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-steps"/></svg></span><h3>5. zu не на месте</h3></div><p>Приставка спереди, zu посередине, всё одним словом.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">…, ohne vorher zu anrufen.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">…, ohne vorher anzurufen.</b><span>…не позвонив заранее.</span></div></div></article>
+      <article class="card catch rv"><div class="top"><span class="ci"><svg class="ic"><use href="#i-flag"/></svg></span><h3>6. Бонус: um dass</h3></div><p>Тот же тест на поваров работает для “чтобы”. Только второй повар у um приходит не с dass, а с damit.</p><div class="ex bad"><span class="mk"><svg class="ic"><use href="#i-no"/></svg></span><div><b class="de" lang="de">Ich koche, um dass Torben isst.</b></div></div><div class="ex"><span class="mk"><svg class="ic"><use href="#i-ok"/></svg></span><div><b class="de" lang="de">Ich koche, damit Torben isst.</b><span>Я готовлю, чтобы Торбен поел. А сам: <span lang="de">um selbst zu essen</span>.</span></div></div></article>
     </div>
   </div>
 </section>
@@ -872,8 +884,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- PRACTICE -->
 <section id="practice">
   <div class="wrap">
-    <h2 class="h">Заказы с кухни: <span class="hand">шесть фраз</span></h2>
-    <p class="lede rv">В каждой фразе дырка. Выбери, что туда встаёт. Ошибся, жми ещё раз. Тут не ресторан со звёздами.</p>
+    <h2 class="h">Заказы с кухни: <span class="hand">шесть фраз</span></h2>
+    <p class="lede rv">В каждой фразе дырка. Выбери, что туда встаёт. Ошибся, жми ещё раз. Тут не ресторан со звёздами.</p>
     <div class="vh" id="vh"></div>
     <div class="vbar"><span class="vcount" id="vcount">0 / 6</span><span class="vfinal" id="vfinal" aria-hidden="true">Шеф доволен</span></div>
   </div>
@@ -883,7 +895,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section id="video">
   <div class="wrap">
     <h2 class="h s">Видеорецепт</h2>
-    <p class="lede rv">Те же союзы голосом. Включи, если глаза устали от карточек.</p>
+    <p class="lede rv">Те же союзы голосом. Включи, если глаза устали от карточек.</p>
     <div class="vid rv" id="vid">
       <button type="button" id="vidBtn" aria-label="Включить видео про indem, ohne и anstatt"><span class="pb"><svg class="ic"><use href="#i-play"/></svg></span>Включить видео<small>YouTube откроется прямо здесь</small></button>
     </div>
@@ -893,7 +905,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- QUIZ -->
 <section id="quiz">
   <div class="wrap">
-    <h2 class="h">Дегустация <span class="hand">без подсказок</span></h2>
+    <h2 class="h">Дегустация <span class="hand">без подсказок</span></h2>
     <div class="quiz rv" id="qz" aria-live="polite"></div>
   </div>
 </section>
@@ -901,21 +913,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- CHEAT -->
 <section id="cheat">
   <div class="wrap">
-    <h2 class="h">Шпаргалка на дверцу холодильника</h2>
-    <p class="lede rv">Весь гайд на одной карточке. Сделай скрин.</p>
+    <h2 class="h">Шпаргалка на дверцу холодильника</h2>
+    <p class="lede rv">Весь гайд на одной карточке. Сделай скрин.</p>
     <div class="cheat rv">
       <span class="sig" aria-hidden="true">проверено</span>
       <div class="rows">
-        <div class="cr"><svg class="ic"><use href="#i-whisk"/></svg><b>indem</b><span>как? способ. Полное предложение, глагол в конце. <i>zu нет</i></span></div>
-        <div class="cr"><svg class="ic"><use href="#i-strike"/></svg><b>ohne … zu</b><span>не сделав. Один повар</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-ban"/></svg><b>ohne dass</b><span>а другой не… Два повара. <i>Без nicht</i></span></div>
-        <div class="cr"><svg class="ic"><use href="#i-swap"/></svg><b>anstatt … zu</b><span>вместо того чтобы. Один повар. statt = то же</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-whisk"/></svg><b>indem</b><span>как? способ. Полное предложение, глагол в конце. <i>zu нет</i></span></div>
+        <div class="cr"><svg class="ic"><use href="#i-strike"/></svg><b>ohne … zu</b><span>не сделав. Один повар</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-ban"/></svg><b>ohne dass</b><span>а другой не… Два повара. <i>Без nicht</i></span></div>
+        <div class="cr"><svg class="ic"><use href="#i-swap"/></svg><b>anstatt … zu</b><span>вместо того чтобы. Один повар. statt = то же</span></div>
         <div class="cr"><svg class="ic"><use href="#i-pizza"/></svg><b>anstatt dass</b><span>вместо того чтобы другой… Два повара</span></div>
         <div class="cr"><svg class="ic"><use href="#i-user"/></svg><b>Есть zu</b><span>второго подлежащего <i>нет</i></span></div>
         <div class="cr"><svg class="ic"><use href="#i-users"/></svg><b>Есть dass</b><span>второе подлежащее <i>обязательно</i></span></div>
         <div class="cr"><svg class="ic"><use href="#i-comma"/></svg><b>Запятая</b><span>всегда перед ohne, anstatt, indem</span></div>
         <div class="cr"><svg class="ic"><use href="#i-steps"/></svg><b>Отделяемые</b><span>an<i>zu</i>rufen, ein<i>zu</i>kaufen</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-flag"/></svg><b>Бонус</b><span>um … zu → <i>damit</i>. Тот же тест</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-flag"/></svg><b>Бонус</b><span>um … zu → <i>damit</i>. Тот же тест</span></div>
       </div>
     </div>
   </div>
@@ -925,9 +937,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="outro">
   <div class="wrap">
     <h2 class="h">Блюдо готово, подаём горячим</h2>
-    <p class="lede">Вернись через три дня и пройди дегустацию ещё раз. Повтор держит дольше новой темы.</p>
-    <p class="aph">Немецкий не усложняет. Он просто хочет знать, сколько человек стоит у плиты.</p>
-    <div class="cta-row"><a class="btn big" href="#quiz"><svg class="ic"><use href="#i-redo"/></svg> К тесту</a><a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg> Меню гайда</a></div>
+    <p class="lede">Вернись через три дня и пройди дегустацию ещё раз. Повтор держит дольше новой темы.</p>
+    <p class="aph">Немецкий не усложняет. Он просто хочет знать, сколько человек стоит у плиты.</p>
+    <div class="cta-row"><a class="btn big" href="#quiz"><svg class="ic"><use href="#i-redo"/></svg> К тесту</a><a class="btn ghost" href="#route"><svg class="ic"><use href="#i-list"/></svg> Меню гайда</a></div>
   </div>
 </section>
 
@@ -1000,8 +1012,8 @@ function rcInit(){
   (function(){
     var box = $('#cooks'), B = $('#chefB'), Bn = $('#chefBn'), Bs = $('#chefBs'), Bi = $('#chefBi'), S = $('#cookS'), R = $('#cookR'), C = $('#cookC'), cur = null, auto = null, touched = false;
     var D = {
-      one:{n:'ich', s:'пиццу не заказываю', ic:'i-chef', h:'Ich koche zu Hause, anstatt Pizza <i class="kz">zu</i> <i class="kv">bestellen</i>.', ru:'Я готовлю дома, вместо того чтобы заказывать пиццу.', c:'<b>Один повар.</b> Готовлю я. Пиццу не заказываю тоже я. Второго подлежащего нет, значит zu и инфинитив в конце.'},
-      two:{n:'Torben', s:'заказывает пиццу', ic:'i-pizza', h:'Ich koche zu Hause, anstatt <i class="kd">dass</i> Torben Pizza <i class="kv">bestellt</i>.', ru:'Я готовлю дома, вместо того чтобы Торбен заказывал пиццу.', c:'<b>Два повара.</b> Готовлю я. Пиццу заказывает Торбен. Новый человек, значит dass, подлежащее и глагол в самом конце.'}
+      one:{n:'ich', s:'пиццу не заказываю', ic:'i-chef', h:'Ich koche zu Hause, anstatt Pizza <i class="kz">zu</i> <i class="kv">bestellen</i>.', ru:'Я готовлю дома, вместо того чтобы заказывать пиццу.', c:'<b>Один повар.</b> Готовлю я. Пиццу не заказываю тоже я. Второго подлежащего нет, значит zu и инфинитив в конце.'},
+      two:{n:'Torben', s:'заказывает пиццу', ic:'i-pizza', h:'Ich koche zu Hause, anstatt <i class="kd">dass</i> Torben Pizza <i class="kv">bestellt</i>.', ru:'Я готовлю дома, вместо того чтобы Торбен заказывал пиццу.', c:'<b>Два повара.</b> Готовлю я. Пиццу заказывает Торбен. Новый человек, значит dass, подлежащее и глагол в самом конце.'}
     };
     function set(m, anim){
       if(m === cur) return; cur = m; var d = D[m];
@@ -1022,10 +1034,10 @@ function rcInit(){
   /* ---------- indem: recipe steps ---------- */
   (function(){
     var E = [
-      {q:'Wie spare ich Geld?', c:['Ich spare Geld,','indem','ich zu Hause','koche.'], ru:'Я экономлю деньги тем, что готовлю дома.'},
+      {q:'Wie spare ich Geld?', c:['Ich spare Geld,','indem','ich zu Hause','koche.'], ru:'Я экономлю деньги тем, что готовлю дома.'},
       {q:'Wie wird die Soße dicker?', c:['Die Soße wird dicker,','indem','man sie länger','kocht.'], ru:'Соус густеет, если его дольше варить.'},
-      {q:'Wie lernt man Wörter?', c:['Man lernt Wörter,','indem','man sie jeden Tag','wiederholt.'], ru:'Слова учат тем, что повторяют их каждый день.'},
-      {q:'Wie habe ich mich entschuldigt?', c:['Ich habe mich entschuldigt,','indem','ich eine Woche die Pfanne','gespült habe.'], ru:'Я извинился тем, что неделю мыл сковородку. (Бритта, прости.)'}
+      {q:'Wie lernt man Wörter?', c:['Man lernt Wörter,','indem','man sie jeden Tag','wiederholt.'], ru:'Слова учат тем, что повторяют их каждый день.'},
+      {q:'Wie habe ich mich entschuldigt?', c:['Ich habe mich entschuldigt,','indem','ich eine Woche die Pfanne','gespült habe.'], ru:'Я извинился тем, что неделю мыл сковородку. (Бритта, прости.)'}
     ];
     var box = $('#steps'), Q = $('#stQ'), lis = $$('#stL li'), chips = $$('#stB .ch'), R = $('#stR'), sb = $('#stSay'), k = 0, timers = [], running = false;
     var mark = dotsFor($('#stD'), E.length, function(i){ stop(); k = i; render(true); });
@@ -1055,11 +1067,11 @@ function rcInit(){
   /* ---------- ohne: strike-through checklist ---------- */
   (function(){
     var E = [
-      {h:'Ich koche die Suppe, ohne sie <i class="kz">zu</i> <i class="kv">salzen</i>.', ru:'Варю суп, не соля его.', v:'Варю я, не солю тоже я. Один повар → ohne … zu'},
-      {h:'Ich koche, ohne ins Rezept <i class="kz">zu</i> <i class="kv">schauen</i>.', ru:'Готовлю, не заглядывая в рецепт. (Уровень бабушки.)', v:'Готовлю я, не смотрю тоже я → ohne … zu'},
-      {h:'Torben serviert die Suppe, ohne sie <i class="kz">zu</i> <i class="kv">probieren</i>.', ru:'Торбен подаёт суп, не попробовав. (Смелый человек.)', v:'Подаёт Торбен, не пробует тоже Торбен → ohne … zu'},
-      {h:'Er schneidet das Brot, ohne sich die Hände <i class="kz">zu</i> <i class="kv">waschen</i>.', ru:'Он режет хлеб, не помыв руки. (Торбен, ну.)', v:'Режет он, не моет тоже он → ohne … zu'},
-      {h:'Ich esse die letzte Portion, ohne <i class="kd">dass</i> Britta es <i class="kv">merkt</i>.', ru:'Я съедаю последнюю порцию, а Бритта и не замечает.', v:'Ем я, не замечает Бритта. Два повара → ohne dass', d:1}
+      {h:'Ich koche die Suppe, ohne sie <i class="kz">zu</i> <i class="kv">salzen</i>.', ru:'Варю суп, не соля его.', v:'Варю я, не солю тоже я. Один повар → ohne … zu'},
+      {h:'Ich koche, ohne ins Rezept <i class="kz">zu</i> <i class="kv">schauen</i>.', ru:'Готовлю, не заглядывая в рецепт. (Уровень бабушки.)', v:'Готовлю я, не смотрю тоже я → ohne … zu'},
+      {h:'Torben serviert die Suppe, ohne sie <i class="kz">zu</i> <i class="kv">probieren</i>.', ru:'Торбен подаёт суп, не попробовав. (Смелый человек.)', v:'Подаёт Торбен, не пробует тоже Торбен → ohne … zu'},
+      {h:'Er schneidet das Brot, ohne sich die Hände <i class="kz">zu</i> <i class="kv">waschen</i>.', ru:'Он режет хлеб, не помыв руки. (Торбен, ну.)', v:'Режет он, не моет тоже он → ohne … zu'},
+      {h:'Ich esse die letzte Portion, ohne <i class="kd">dass</i> Britta es <i class="kv">merkt</i>.', ru:'Я съедаю последнюю порцию, а Бритта и не замечает.', v:'Ем я, не замечает Бритта. Два повара → ohne dass', d:1}
     ];
     var box = $('#strike'), items = $$('.rc-it', box), S = $('#stkS'), R = $('#stkR'), V = $('#stkV'), sb = $('#stkSay'), k = 0, t = null;
     function show(i, user){
@@ -1079,11 +1091,11 @@ function rcInit(){
   /* ---------- anstatt: ingredient swap ---------- */
   (function(){
     var E = [
-      {o:'Pizza bestellen', oi:'i-pizza', n:'zu Hause kochen', ni:'i-pot', a:'anstatt', h:'Ich koche zu Hause, anstatt Pizza <i class="kz">zu</i> <i class="kv">bestellen</i>.', ru:'Я готовлю дома, вместо того чтобы заказывать пиццу.'},
-      {o:'Butter', oi:'i-box', n:'Olivenöl', ni:'i-spoon', a:'anstatt', h:'Ich brate mit Olivenöl, anstatt Butter <i class="kz">zu</i> <i class="kv">nehmen</i>.', ru:'Жарю на оливковом масле, вместо того чтобы брать сливочное.'},
-      {o:'Zucker', oi:'i-salt', n:'Honig', ni:'i-cake', a:'statt', h:'Britta süßt den Tee mit Honig, statt Zucker <i class="kz">zu</i> <i class="kv">nehmen</i>.', ru:'Бритта подслащивает чай мёдом, а не сахаром.'},
+      {o:'Pizza bestellen', oi:'i-pizza', n:'zu Hause kochen', ni:'i-pot', a:'anstatt', h:'Ich koche zu Hause, anstatt Pizza <i class="kz">zu</i> <i class="kv">bestellen</i>.', ru:'Я готовлю дома, вместо того чтобы заказывать пиццу.'},
+      {o:'Butter', oi:'i-box', n:'Olivenöl', ni:'i-spoon', a:'anstatt', h:'Ich brate mit Olivenöl, anstatt Butter <i class="kz">zu</i> <i class="kv">nehmen</i>.', ru:'Жарю на оливковом масле, вместо того чтобы брать сливочное.'},
+      {o:'Zucker', oi:'i-salt', n:'Honig', ni:'i-cake', a:'statt', h:'Britta süßt den Tee mit Honig, statt Zucker <i class="kz">zu</i> <i class="kv">nehmen</i>.', ru:'Бритта подслащивает чай мёдом, а не сахаром.'},
       {o:'das Rezept lesen', oi:'i-sheet', n:'Mama anrufen', ni:'i-msg', a:'anstatt', h:'Ich rufe Mama an, anstatt das Rezept <i class="kz">zu</i> <i class="kv">lesen</i>.', ru:'Звоню маме, вместо того чтобы читать рецепт. (Мама быстрее Google.)'},
-      {o:'Torben bestellt Pizza', oi:'i-users', n:'ich koche selbst', ni:'i-chef', a:'anstatt dass', h:'Ich koche selbst, anstatt <i class="kd">dass</i> Torben wieder Pizza <i class="kv">bestellt</i>.', ru:'Я готовлю сам, вместо того чтобы Торбен опять заказывал пиццу. Тут уже два повара, поэтому dass.'}
+      {o:'Torben bestellt Pizza', oi:'i-users', n:'ich koche selbst', ni:'i-chef', a:'anstatt dass', h:'Ich koche selbst, anstatt <i class="kd">dass</i> Torben wieder Pizza <i class="kv">bestellt</i>.', ru:'Я готовлю сам, вместо того чтобы Торбен опять заказывал пиццу. Тут уже два повара, поэтому dass.'}
     ];
     var box = $('#swap'), O = $('#swO'), N = $('#swN'), S = $('#swS'), R = $('#swR'), sb = $('#swSay'), k = 0, t = null, touched = false;
     var mark = dotsFor($('#swD'), E.length, function(i){ touched = true; clearInterval(t); t = null; set(i, true); });
@@ -1119,8 +1131,8 @@ function rcInit(){
   (function(){
     var box = $('#ord'), S = $('#ordS'), C = $('#ordC'), sb = $('#ordSay'), cur = null, t = null, touched = false;
     var D = {
-      a:{h:'Britta <i class="kv">ging</i> in ihr Zimmer, ohne ein Wort <i class="kz">zu</i> sagen.', c:'<b>Обычный порядок.</b> Главная часть, запятая, потом ohne с zu.'},
-      b:{h:'Ohne ein Wort <i class="kz">zu</i> sagen, <i class="kv">ging</i> Britta in ihr Zimmer.', c:'<b>ohne первым.</b> Вся часть с ohne занимает первое место. Поэтому дальше сразу глагол ging, а Бритта уже после него.'}
+      a:{h:'Britta <i class="kv">ging</i> in ihr Zimmer, ohne ein Wort <i class="kz">zu</i> sagen.', c:'<b>Обычный порядок.</b> Главная часть, запятая, потом ohne с zu.'},
+      b:{h:'Ohne ein Wort <i class="kz">zu</i> sagen, <i class="kv">ging</i> Britta in ihr Zimmer.', c:'<b>ohne первым.</b> Вся часть с ohne занимает первое место. Поэтому дальше сразу глагол ging, а Бритта уже после него.'}
     };
     function set(m, anim){
       if(m === cur) return; cur = m;
@@ -1137,12 +1149,12 @@ function rcInit(){
   (function(){
     var M = 'Ich koche heute, ';
     var D = {
-      'ohne-same':{h:'ohne ins Rezept <i class="kz">zu</i> <i class="kv">schauen</i>.', ru:'Я сегодня готовлю, не заглядывая в рецепт.', v:'Один повар. Готовлю я и не смотрю тоже я → ohne … zu.'},
-      'ohne-diff':{h:'ohne <i class="kd">dass</i> Torben mir <i class="kv">hilft</i>.', ru:'Я сегодня готовлю, а Торбен мне не помогает.', v:'Два повара. Новое подлежащее Torben → ohne dass, глагол hilft в самом конце.', d:1},
-      'anstatt-same':{h:'anstatt Pizza <i class="kz">zu</i> <i class="kv">bestellen</i>.', ru:'Я сегодня готовлю, вместо того чтобы заказывать пиццу.', v:'Один повар → anstatt … zu.'},
-      'anstatt-diff':{h:'anstatt <i class="kd">dass</i> Torben wieder Pizza <i class="kv">bestellt</i>.', ru:'Я сегодня готовлю, вместо того чтобы Торбен опять заказывал пиццу.', v:'Два повара → anstatt dass. Ровно та фраза, которой мне не хватило с Бриттой.', d:1},
-      'um-same':{h:'um Geld <i class="kz">zu</i> <i class="kv">sparen</i>.', ru:'Я сегодня готовлю, чтобы сэкономить деньги.', v:'Бонус. Один повар → um … zu.'},
-      'um-diff':{h:'<i class="kd">damit</i> Torben endlich etwas Gesundes <i class="kv">isst</i>.', ru:'Я сегодня готовлю, чтобы Торбен наконец поел что-то полезное.', v:'Бонус. Два повара, но у um нет формы с dass. Вместо um dass говорят damit.', d:1}
+      'ohne-same':{h:'ohne ins Rezept <i class="kz">zu</i> <i class="kv">schauen</i>.', ru:'Я сегодня готовлю, не заглядывая в рецепт.', v:'Один повар. Готовлю я и не смотрю тоже я → ohne … zu.'},
+      'ohne-diff':{h:'ohne <i class="kd">dass</i> Torben mir <i class="kv">hilft</i>.', ru:'Я сегодня готовлю, а Торбен мне не помогает.', v:'Два повара. Новое подлежащее Torben → ohne dass, глагол hilft в самом конце.', d:1},
+      'anstatt-same':{h:'anstatt Pizza <i class="kz">zu</i> <i class="kv">bestellen</i>.', ru:'Я сегодня готовлю, вместо того чтобы заказывать пиццу.', v:'Один повар → anstatt … zu.'},
+      'anstatt-diff':{h:'anstatt <i class="kd">dass</i> Torben wieder Pizza <i class="kv">bestellt</i>.', ru:'Я сегодня готовлю, вместо того чтобы Торбен опять заказывал пиццу.', v:'Два повара → anstatt dass. Ровно та фраза, которой мне не хватило с Бриттой.', d:1},
+      'um-same':{h:'um Geld <i class="kz">zu</i> <i class="kv">sparen</i>.', ru:'Я сегодня готовлю, чтобы сэкономить деньги.', v:'Бонус. Один повар → um … zu.'},
+      'um-diff':{h:'<i class="kd">damit</i> Torben endlich etwas Gesundes <i class="kv">isst</i>.', ru:'Я сегодня готовлю, чтобы Торбен наконец поел что-то полезное.', v:'Бонус. Два повара, но у um нет формы с dass. Вместо um dass говорят damit.', d:1}
     };
     var box = $('#labBox'), st = {k:'ohne', w:'same'}, S = $('#labS'), R = $('#labR'), V = $('#labV'), sb = $('#labSay');
     function render(anim){
@@ -1163,12 +1175,12 @@ function rcInit(){
   /* ---------- practice (6 orders) ---------- */
   (function(){
     var Q = [
-      {s:'Er ging weg, ___ ein Wort zu sagen.', o:['ohne','ohne dass','indem'], c:0, ru:'Он ушёл, не сказав ни слова.', x:'Ушёл он, не сказал тоже он. Один повар, в конце zu sagen → ohne.'},
-      {s:'Er verließ das Haus, ___ es jemand bemerkte.', o:['ohne','indem','ohne dass'], c:2, ru:'Он вышел из дома, и никто этого не заметил.', x:'Вышел он, заметить мог jemand. Два повара → ohne dass, глагол bemerkte в конце.'},
-      {s:'Ich bleibe zu Hause, ___ ins Kino zu gehen.', o:['anstatt dass','anstatt','damit'], c:1, ru:'Я остаюсь дома, вместо того чтобы идти в кино.', x:'Остаюсь я, не иду тоже я. Есть zu → anstatt.'},
-      {s:'Ich helfe dir, ___ du alles allein machst.', o:['anstatt dass','anstatt','indem'], c:0, ru:'Я помогаю тебе, вместо того чтобы ты всё делал один.', x:'Помогаю я, делал бы ты. Два повара → anstatt dass.'},
-      {s:'Man lernt Wörter, ___ man sie oft wiederholt.', o:['ohne dass','indem','anstatt'], c:1, ru:'Слова учат тем, что часто их повторяют.', x:'Вопрос wie? Как учат? Способ → indem.'},
-      {s:'Sie geht einkaufen, ohne Brot ___.', o:['kauft','zu kaufen','kaufen'], c:1, ru:'Она идёт за покупками и не покупает хлеб.', x:'После ohne без dass нужен zu и инфинитив в самом конце: zu kaufen.'}
+      {s:'Er ging weg, ___ ein Wort zu sagen.', o:['ohne','ohne dass','indem'], c:0, ru:'Он ушёл, не сказав ни слова.', x:'Ушёл он, не сказал тоже он. Один повар, в конце zu sagen → ohne.'},
+      {s:'Er verließ das Haus, ___ es jemand bemerkte.', o:['ohne','indem','ohne dass'], c:2, ru:'Он вышел из дома, и никто этого не заметил.', x:'Вышел он, заметить мог jemand. Два повара → ohne dass, глагол bemerkte в конце.'},
+      {s:'Ich bleibe zu Hause, ___ ins Kino zu gehen.', o:['anstatt dass','anstatt','damit'], c:1, ru:'Я остаюсь дома, вместо того чтобы идти в кино.', x:'Остаюсь я, не иду тоже я. Есть zu → anstatt.'},
+      {s:'Ich helfe dir, ___ du alles allein machst.', o:['anstatt dass','anstatt','indem'], c:0, ru:'Я помогаю тебе, вместо того чтобы ты всё делал один.', x:'Помогаю я, делал бы ты. Два повара → anstatt dass.'},
+      {s:'Man lernt Wörter, ___ man sie oft wiederholt.', o:['ohne dass','indem','anstatt'], c:1, ru:'Слова учат тем, что часто их повторяют.', x:'Вопрос wie? Как учат? Способ → indem.'},
+      {s:'Sie geht einkaufen, ohne Brot ___.', o:['kauft','zu kaufen','kaufen'], c:1, ru:'Она идёт за покупками и не покупает хлеб.', x:'После ohne без dass нужен zu и инфинитив в самом конце: zu kaufen.'}
     ];
     var box = $('#vh'), cnt = $('#vcount'), fin = $('#vfinal'), solved = 0;
     box.innerHTML = Q.map(function(q, i){
@@ -1193,7 +1205,7 @@ function rcInit(){
             if(solved === Q.length){ fin.classList.add('on'); fin.setAttribute('aria-hidden','false'); cnt.textContent = '6 / 6. Все заказы отданы.'; }
           } else {
             btn.classList.add('bad'); card.classList.add('wrong');
-            x.innerHTML = '<b>Мимо.</b> Спроси себя: второе действие делает тот же человек? Или это ответ на “как?”';
+            x.innerHTML = '<b>Мимо.</b> Спроси себя: второе действие делает тот же человек? Или это ответ на “как?”';
             if(A) G.fromTo(card, {x:-8}, {x:0, duration:.5, ease:'expo.out', clearProps:'transform'});
           }
         };
@@ -1205,18 +1217,18 @@ function rcInit(){
   $('#vidBtn').onclick = function(){
     var f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/NtPHEkKLkVM?autoplay=1&rel=0';
-    f.title = 'Видео про indem, ohne и anstatt'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.loading = 'lazy';
+    f.title = 'Видео про indem, ohne и anstatt'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.loading = 'lazy';
     $('#vid').innerHTML = ''; $('#vid').appendChild(f);
   };
 
   /* ---------- quiz ---------- */
   var Q = [
-    {q:'Britta ging in ihr Zimmer, ___ mich anzusehen.', o:['ohne dass','ohne','indem'], c:1, x:'Ушла Бритта, не посмотрела тоже Бритта. В конце anzusehen с zu внутри → ohne.'},
-    {q:'Ich koche selbst, ___ Torben wieder Pizza bestellt.', o:['anstatt dass','anstatt','indem'], c:0, x:'Готовлю я, заказывает Торбен. Два повара → anstatt dass, bestellt в конце.'},
+    {q:'Britta ging in ihr Zimmer, ___ mich anzusehen.', o:['ohne dass','ohne','indem'], c:1, x:'Ушла Бритта, не посмотрела тоже Бритта. В конце anzusehen с zu внутри → ohne.'},
+    {q:'Ich koche selbst, ___ Torben wieder Pizza bestellt.', o:['anstatt dass','anstatt','indem'], c:0, x:'Готовлю я, заказывает Торбен. Два повара → anstatt dass, bestellt в конце.'},
     {q:'Wie wird der Teig weich? ___ man ihn lange knetet.', o:['Ohne dass','Anstatt','Indem'], c:2, x:'Вопрос wie? Каким способом тесто становится мягким? → indem.'},
-    {q:'Er kam in die Küche, ohne vorher ___.', o:['zu anklopfen','anzuklopfen','anklopft'], c:1, x:'anklopfen отделяемый. zu влезает внутрь, одним словом: anzuklopfen.'},
-    {q:'Torben isst meinen Käse, ohne dass ich es ___.', o:['erlaube','nicht erlaube','zu erlauben'], c:0, x:'ohne уже значит “не”, nicht лишний. После dass глагол спрягается: erlaube.'},
-    {q:'Ich koche heute, ___ Torben endlich etwas Gesundes isst.', o:['um','um dass','damit'], c:2, x:'Второй повар Торбен. У um формы с dass нет. Говорим damit. (Бонус, но на экзамене любят.)'}
+    {q:'Er kam in die Küche, ohne vorher ___.', o:['zu anklopfen','anzuklopfen','anklopft'], c:1, x:'anklopfen отделяемый. zu влезает внутрь, одним словом: anzuklopfen.'},
+    {q:'Torben isst meinen Käse, ohne dass ich es ___.', o:['erlaube','nicht erlaube','zu erlauben'], c:0, x:'ohne уже значит “не”, nicht лишний. После dass глагол спрягается: erlaube.'},
+    {q:'Ich koche heute, ___ Torben endlich etwas Gesundes isst.', o:['um','um dass','damit'], c:2, x:'Второй повар Торбен. У um формы с dass нет. Говорим damit. (Бонус, но на экзамене любят.)'}
   ];
   var qz = $('#qz'), qi = 0, res = [];
   function bar(){ return '<div class="qbar">' + Q.map(function(_,i){ return '<i class="' + (res[i]===true?'ok':res[i]===false?'bad':i===qi?'cur':'') + '"></i>'; }).join('') + '</div>'; }
@@ -1225,7 +1237,7 @@ function rcInit(){
     qz.innerHTML = bar() + '<p class="qn">Вопрос ' + (qi+1) + ' из ' + Q.length + '</p>' +
       '<p class="qq" lang="de">' + it.q.replace('___','<u id="blank">___</u>') + '</p>' +
       '<div class="qo" lang="de">' + it.o.map(function(o,i){ return '<button type="button" data-i="'+i+'">'+o+'</button>'; }).join('') + '</div>' +
-      '<div class="qx" id="qx"><svg class="ic"><use href="#i-spoon"/></svg><span>Выбери вариант. В шпаргалку не подглядывай.</span></div>';
+      '<div class="qx" id="qx"><svg class="ic"><use href="#i-spoon"/></svg><span>Выбери вариант. В шпаргалку не подглядывай.</span></div>';
     $$('.qo button', qz).forEach(function(b){ b.onclick = function(){ answer(+b.dataset.i); }; });
     if(A) G.from($$('.qo button', qz), {y:20, scale:.9, duration:.5, ease:'expo.out', stagger:.06, clearProps:'transform'});
   }
@@ -1253,7 +1265,7 @@ function rcInit(){
   }
   function done(){
     var s = res.filter(Boolean).length;
-    var msg = s===6 ? 'Шесть из шести. Шеф, кухня твоя. B1 твой.' : s>=4 ? 'Почти. Перечитай про двух поваров и ловушки. Там все и подгорают.' : 'Нормально. Первый блин всегда комом. Глянь шпаргалку и попробуй ещё.';
+    var msg = s===6 ? 'Шесть из шести. Шеф, кухня твоя. B1 твой.' : s>=4 ? 'Почти. Перечитай про двух поваров и ловушки. Там все и подгорают.' : 'Нормально. Первый блин всегда комом. Глянь шпаргалку и попробуй ещё.';
     var link = '<a class="btn ghost" href="#cheat">Шпаргалка</a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">'+s+'/6 <svg class="ic"><use href="#i-medal"/></svg></div><p class="qq" style="margin-top:6px">'+msg+'</p>' +
       '<div class="cta-row"><button type="button" class="btn" id="again"><svg class="ic"><use href="#i-redo"/></svg> Ещё раз</button>' + link + '</div></div>';
